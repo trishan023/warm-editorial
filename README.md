@@ -13,7 +13,7 @@ Not published to npm. Install from GitHub or link the CSS from jsDelivr.
 ## 1. Plain HTML (no build)
 
 ```html
-<html lang="en" data-theme="light">   <!-- "light" | "dark", or leave it off to follow the OS -->
+<html lang="en" class="we-root" data-theme="light">   <!-- we-root turns on base styles; data-theme "light" | "dark", or leave it off to follow the OS -->
 <head>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.1.0/packages/css/index.css">
   <!-- optional behaviour -->
