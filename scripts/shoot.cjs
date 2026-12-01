@@ -20,6 +20,7 @@ const shots = [
   ['sample', '', 390, 844, false, 'sample-390'],
   ['sample', '&state=saved', 390, 844, false, 'sample-390-saved', true],
   ['sample', '', 1280, 800, false, 'sample-1280'],
+  ['sample', '&state=saved', 1280, 800, false, 'sample-1280-saved'],
   ['components', '', 390, 844, true, 'components-390'],
   ['components', '', 1280, 800, true, 'components-1280'],
 ];
@@ -35,7 +36,8 @@ const only = process.argv[2];
       await p.goto((process.env.WE_BASE_URL ? `${process.env.WE_BASE_URL}docs/${page}.html?theme=${theme}${q}` : `file://${D}${page}.html?theme=${theme}${q}`));
       await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(800);
       if (scrollEnd) { await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(300); }
-      const file = `${name}-${theme}.png`;
+      // Checks run BEFORE the screenshot: a full-page capture resizes the page and can reset touch emulation.
+      const coarse = await p.evaluate(() => matchMedia('(pointer: coarse)').matches);
       const chk = await p.evaluate(() => {
         const vw = innerWidth, out = { overflow: [], small: [] };
         for (const e of document.querySelectorAll('body *')) {
@@ -53,8 +55,9 @@ const only = process.argv[2];
         out.overflow = [...new Set(out.overflow)].slice(0, 6); out.small = [...new Set(out.small)].slice(0, 10);
         return out;
       });
+      const file = `${name}-${theme}.png`;
       await p.screenshot({ path: OUT + file, fullPage: full });
-      console.log(file, JSON.stringify(chk), errs.length ? 'ERR ' + errs.join(';') : '');
+      console.log(file, JSON.stringify(chk), w < 500 ? 'coarse:' + coarse : '', errs.length ? 'ERR ' + errs.join(';') : '');
       await ctx.close();
     }
   }

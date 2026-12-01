@@ -274,6 +274,11 @@ label.we-row { cursor: pointer; }
   bottom: calc(var(--we-tabbar-h) + var(--we-safe-bottom) + var(--we-space-3)); display: grid; gap: var(--we-space-2); z-index: 50; pointer-events: none; }
 .we-toast-region > * { pointer-events: auto; }
 .we-toast-region--no-tabbar { bottom: calc(var(--we-safe-bottom) + var(--we-space-4)); }
+/* Desktop (no tab bar): bottom-right corner, fixed width. Override width with --we-toast-width. */
+@media (min-width: 1024px) {
+  .we-toast-region, .we-toast-region--no-tabbar { left: auto; right: max(var(--we-space-6), var(--we-safe-right)); bottom: max(var(--we-space-6), var(--we-safe-bottom));
+    width: min(var(--we-toast-width, 320px), calc(100vw - 2 * var(--we-space-6))); }
+}
 
 /* ---- Banner / inline alert --------------------------------------------- */
 .we-alert { display: flex; align-items: flex-start; gap: var(--we-space-3); padding: var(--we-space-3) var(--we-space-4); border-radius: var(--we-radius-md); font-size: var(--we-text-ui); line-height: 1.4; color: var(--we-ink); }

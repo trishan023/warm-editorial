@@ -4,7 +4,7 @@
 
 *Owner: Des (design) · Builder: Rock · v0.1 2 Dec 2026, v0.2 HIG-level audit 2 Dec 2026 (AEDT)*
 
-A reusable system for Trishan's web apps. Warm paper, a book-like serif with a precise sans, one clay accent, lots of restraint. Colours are checked for WCAG contrast.
+A reusable system for Trishan's web apps, drawn from warm editorial references: warm paper, a book-like serif with a precise sans, one clay accent and lots of restraint. Everything here is our own. There are no third-party names, logos, marks, illustrations or proprietary fonts, and every colour is tuned, renamed and checked for WCAG contrast.
 
 Files in this folder:
 
@@ -19,7 +19,8 @@ Files in this folder:
 | `components.html` | Reference page: every component and state, light/dark |
 | `sample.html` | Example app screen ("Margin", a reading list), mobile + desktop |
 | `LIBRARY-PLAN.md` | How Rock should package this as a library |
-| `screenshots/` | `sample-{390,390-saved,1280}-{light,dark}.png`, `components-{390,1280}-{light,dark}.png`, `text-200-*.png` (200% text check) |
+| `RESEARCH.md` | Reference notes and sources (internal, not packaged) |
+| `screenshots/` | `sample-{390,390-saved,1280,1280-saved}-{light,dark}.png`, `components-{390,1280}-{light,dark}.png`, `text-200-*.png` (200% text check) |
 
 ---
 
@@ -102,11 +103,11 @@ Theme switch: `<html data-theme="light|dark">`. With no attribute set, the theme
 
 ## 3. Typography
 
-| Role | Family (free) | Licence |
-|---|---|---|
-| Serif: headings and reading | **Source Serif 4** (variable, opsz 8–60; wght 300–700 loaded) | SIL OFL 1.1 |
-| Sans: UI | **DM Sans** (variable, opsz 9–40; wght 300–700 loaded) | SIL OFL 1.1 |
-| Mono: code and IDs | **JetBrains Mono** | SIL OFL 1.1 |
+| Role | Family (free) | Why this face | Licence |
+|---|---|---|---|
+| Serif: headings and reading | **Source Serif 4** (variable, opsz 8–60; wght 300–700 loaded) | Bookish text serif with display and text optical sizes | SIL OFL 1.1 |
+| Sans: UI | **DM Sans** (variable, opsz 9–40; wght 300–700 loaded) | Precise, slightly geometric sans with an optical-size axis | SIL OFL 1.1 |
+| Mono: code and IDs | **JetBrains Mono** | Clear, open mono for code and IDs | SIL OFL 1.1 |
 
 The fonts are self-hosted in `fonts/` (latin subset) via `fonts.css`. `font-optical-sizing: auto` is on, so big serif headings get the sharper display cut and small text the sturdier text cut.
 
@@ -160,7 +161,7 @@ The fonts are self-hosted in `fonts/` (latin subset) via `fonts.css`. `font-opti
 
 | `--we-ease-in` | `cubic-bezier(.4,0,1,1)` | exits (use `--we-dur-base`; exits are faster than entrances) |
 
-Press feedback is a darker fill plus `scale(.97)` on buttons, `.99` on cards, and 60–70% opacity on tabs, chips, segments and nav items. Nothing animates layout: only colour, opacity and transform, and loading buttons keep their width. Under `prefers-reduced-motion` durations drop to 0, sheets and toasts fade instead of rising, skeletons stop shimmering, and spinners slow down but keep turning so progress is still visible.
+Entrances use the rise curve, everyday changes the ease-out curve and exits the ease-in curve. Press feedback is a darker fill plus `scale(.97)` on buttons, `.99` on cards, and 60–70% opacity on tabs, chips, segments and nav items. Nothing animates layout: only colour, opacity and transform, and loading buttons keep their width. Under `prefers-reduced-motion` durations drop to 0, sheets and toasts fade instead of rising, skeletons stop shimmering, and spinners slow down but keep turning so progress is still visible.
 
 ---
 
@@ -211,7 +212,7 @@ All of these live in `components.css` and are shown, with every state, in `compo
 
 ### Toast `.we-toast`
 - A 52px chip, 12px radius: ink on light, a lifted grey with a hairline on dark. Optional 20px icon, message, and a semibold 44×44 action ("Undo", "Retry").
-- It always lives in `.we-toast-region`: fixed 12px above the tab bar and home indicator on mobile, bottom-right on desktop. While a toast is showing, the screen adds matching bottom padding so the last row can scroll clear of it. A toast never covers content you can't scroll out from under.
+- It always lives in `.we-toast-region`: fixed 12px above the tab bar and home indicator on mobile, and 24px from the bottom-right corner at 1024px and wider (320px wide by default; set `--we-toast-width` to change it). Both positions are built into `components.css`. While a toast is showing, the screen adds matching bottom padding so the last row can scroll clear of it. A toast never covers content you can't scroll out from under.
 - Variants: success (sage check), error (soft red alert, `role="alert"`), loading (spinner).
 - Auto-dismiss after 4s, but not while it's focused, and never auto-dismiss errors (behaviour for Rock).
 
@@ -253,8 +254,8 @@ All of these live in `components.css` and are shown, with every state, in `compo
 | "Remove Priya?" + "She'll disappear from the globe straight away." | "Are you sure you want to delete this record?" |
 | "Nothing saved yet" | "No data" |
 
-## 9. What's ours vs. borrowed
+## 9. What's ours
 
-- **Borrowed as principles:** paper backgrounds, serif plus sans pairing, a single clay accent, ink primary buttons, the 4px spacing rhythm and radius steps, the easing curves, an inverted warm dark theme, loose hand-drawn spot art.
+- **Principles from warm editorial references:** paper backgrounds, serif plus sans pairing, a single clay accent, ink primary buttons, the 4px spacing rhythm and radius steps, the easing curves, an inverted warm dark theme, loose hand-drawn spot art.
 - **Ours:** every token name, exact hex values (shifted and contrast-tuned), the free font choices, components and states, the diamond wordmark device, the illustration and the icons.
-- **Never use:** another company's names, logos, marks, illustrations, photography or proprietary font files.
+- **Never use:** any other brand's names, logos, marks, illustrations, photography or proprietary font files. Use only the OFL fonts shipped in `fonts/`.

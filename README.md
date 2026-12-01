@@ -6,7 +6,7 @@ A small, CSS-first design system: warm paper backgrounds, a bookish serif (Sourc
 - **Sample screen:** https://trishan023.github.io/warm-editorial/docs/sample.html
 - **Spec:** [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)
 
-**Version: v0.2.0.** Pin the tag in every snippet below; `main` moves.
+**Version: v0.2.1.** Pin the tag in every snippet below; `main` moves.
 
 Not published to npm. Install from GitHub or link the CSS from jsDelivr.
 
@@ -17,10 +17,10 @@ Not published to npm. Install from GitHub or link the CSS from jsDelivr.
   <!-- we-root turns on base styles. data-theme "light" | "dark", or leave it off to follow the OS.
        Add we-dynamic-type to follow iOS Text Size (Dynamic Type). -->
 <head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.0/packages/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.1/packages/css/index.css">
   <!-- optional behaviour -->
-  <script src="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.0/packages/css/icons.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.0/packages/css/toast.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.1/packages/css/icons.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.1/packages/css/toast.js" defer></script>
 </head>
 <body>
   <button class="we-btn">Save</button>
@@ -39,7 +39,7 @@ While a toast shows, `<body>` gets `has-toast`, so pad your screen (`.has-toast 
 ## 2. npm from GitHub
 
 ```bash
-npm i github:trishan023/warm-editorial#v0.2.0
+npm i github:trishan023/warm-editorial#v0.2.1
 ```
 
 ```js

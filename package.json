@@ -1,6 +1,6 @@
 {
   "name": "warm-editorial",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Warm Editorial design system: tokens, framework-free CSS components, a Tailwind/shadcn theme and thin React wrappers.",
   "license": "MIT",
   "repository": {

@@ -43,9 +43,9 @@
     .side-foot { margin-top: auto; display: flex; align-items: center; gap: var(--we-space-3); padding: 0 var(--we-space-3); }
     .rail { display: block; padding: var(--we-space-10) var(--we-space-6); border-left: var(--we-hairline) solid var(--we-line); }
     .we-topbar.mobile, .we-tabbar { display: none; }
+    :root { --we-toast-width: 272px; } /* fit the toast inside the 320px rail */
     main, .has-toast main { padding: var(--we-space-10) var(--we-space-12) var(--we-space-12); }
     .hello { margin-top: 0; }
-    .we-toast-region { left: auto; right: max(var(--we-space-6), calc(50vw - 640px + var(--we-space-6))); bottom: var(--we-space-6); width: 272px; }
     .resume { display: grid; grid-template-columns: 1fr auto; column-gap: var(--we-space-8); align-items: end; padding: var(--we-space-6); }
     .resume .we-card__footer { margin: 0; flex-direction: column; align-items: flex-end; gap: var(--we-space-3); }
   }
