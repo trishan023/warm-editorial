@@ -1,0 +1,16 @@
+/* ---- Typography --------------------------------------------------------- */
+.we-display { font: 400 var(--we-text-display)/var(--we-leading-tight) var(--we-font-serif); letter-spacing: var(--we-track-display); margin: 0; text-wrap: balance; }
+.we-h1 { font: 400 var(--we-text-h1)/var(--we-leading-tight) var(--we-font-serif); letter-spacing: var(--we-track-display); margin: 0; text-wrap: balance; }
+.we-h2 { font: 400 var(--we-text-h2)/var(--we-leading-snug) var(--we-font-serif); letter-spacing: var(--we-track-heading); margin: 0; }
+.we-h3 { font: 600 var(--we-text-h3)/var(--we-leading-snug) var(--we-font-sans); letter-spacing: var(--we-track-heading); margin: 0; }
+.we-lead { font: 400 var(--we-text-lead)/var(--we-leading-read) var(--we-font-serif); color: var(--we-ink-2); margin: 0; }
+.we-prose { font: 400 var(--we-text-lead)/var(--we-leading-read) var(--we-font-serif); max-width: var(--we-reading); }
+.we-prose a, .we-link { color: var(--we-accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.we-body { font-size: var(--we-text-body); color: var(--we-ink-2); }
+.we-small { font-size: var(--we-text-small); color: var(--we-ink-3); }
+.we-eyebrow { font: 500 var(--we-text-micro)/1 var(--we-font-sans); letter-spacing: var(--we-track-eyebrow); text-transform: uppercase; color: var(--we-ink-3); }
+.we-mono, .we-code { font-family: var(--we-font-mono); font-size: .875em; }
+.we-code { background: var(--we-sunken); border-radius: var(--we-radius-xs); padding: .1em .35em; }
+.we-num { font-variant-numeric: tabular-nums lining-nums; }
+.we-italic-accent { font-family: var(--we-font-serif); font-style: italic; color: var(--we-accent-ink); }
+

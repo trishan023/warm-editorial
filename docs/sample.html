@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="we-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margin — sample screen · Warm Editorial</title>
+<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1A17" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../packages/css/fonts.css">
+<link rel="stylesheet" href="../packages/css/tokens.css">
+<link rel="stylesheet" href="../packages/css/components.css">
+<script src="../packages/css/icons.js"></script>
+<style>
+  .app { min-height: 100dvh; display: flex; flex-direction: column; }
+  .side, .rail { display: none; }
+  main { flex: 1; padding: var(--we-space-2) var(--we-gutter) var(--we-space-8); }
+  .hello { margin: var(--we-space-4) 0 var(--we-space-6); }
+  .hello .we-eyebrow { display: block; margin-bottom: var(--we-space-3); }
+  .hello .we-lead { margin-top: var(--we-space-3); }
+  .resume .we-card__footer .we-small { white-space: nowrap; }
+  .resume .we-progress { margin-top: var(--we-space-4); }
+  .section-head { display: flex; align-items: center; justify-content: space-between; margin: var(--we-space-8) 0 var(--we-space-3); }
+  .thumb { width: 44px; height: 56px; border-radius: 6px; flex: none; display: grid; place-items: end start; padding: 6px; font: 600 9px/1 var(--we-font-sans); letter-spacing: .06em; text-transform: uppercase; color: rgb(28 27 24 / .7); }
+  .t1 { background: var(--we-hue-peach); } .t2 { background: var(--we-hue-sage); } .t3 { background: #CBD7E6; } .t4 { background: var(--we-hue-oat); }
+  .we-row__main .we-row__meta { display: block; }
+  .we-row__main .we-badge { margin-top: 6px; }
+  .toastwrap { position: sticky; bottom: 84px; padding: 0 var(--we-space-4); z-index: 20; margin-top: calc(-1 * var(--we-space-4)); }
+  .topbar-avatar { margin-left: 4px; margin-right: 8px; }
+
+  @media (min-width: 1024px) {
+    .app { display: grid; grid-template-columns: 240px minmax(0, 1fr) 320px; max-width: 1280px; margin: 0 auto; }
+    .side { display: flex; flex-direction: column; gap: var(--we-space-6); position: sticky; top: 0; height: 100dvh; padding: var(--we-space-6) var(--we-space-4); border-right: 1px solid var(--we-line); }
+    .side .we-wordmark { padding: 0 var(--we-space-3); }
+    .side-foot { margin-top: auto; display: flex; align-items: center; gap: var(--we-space-3); padding: 0 var(--we-space-3); }
+    .rail { display: block; padding: var(--we-space-8) var(--we-space-6); border-left: 1px solid var(--we-line); }
+    .rail .we-card + .we-card { margin-top: var(--we-space-4); }
+    .we-topbar.mobile, .we-tabbar { display: none; }
+    main { padding: var(--we-space-10) var(--we-space-12) var(--we-space-12); }
+    .hello { margin-top: 0; }
+    .toastwrap { position: fixed; right: max(24px, calc(50vw - 616px)); bottom: 24px; width: 272px; padding: 0; margin: 0; }
+    .resume { display: grid; grid-template-columns: 1fr auto; gap: var(--we-space-6); align-items: end; padding: var(--we-space-6); }
+    .resume .we-card__footer { margin: 0; flex-direction: column; align-items: flex-end; }
+  }
+  .stat { display: flex; align-items: baseline; justify-content: space-between; padding: var(--we-space-2) 0; border-top: 1px solid var(--we-line); font-size: var(--we-text-ui); }
+  .stat b { font: 400 1.25rem/1 var(--we-font-serif); }
+  .art { width: 120px; height: 90px; color: var(--we-ink); margin: -4px 0 var(--we-space-3) -6px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <span class="we-wordmark">margin</span>
+    <nav class="we-sidenav" aria-label="Main">
+      <a class="we-sidenav__item" href="#" aria-current="page" data-icon="home">Today</a>
+      <a class="we-sidenav__item" href="#" data-icon="book">Library</a>
+      <a class="we-sidenav__item" href="#" data-icon="note">Notes</a>
+      <a class="we-sidenav__item" href="#" data-icon="bookmark">Highlights</a>
+      <span class="we-eyebrow we-sidenav__label">Shelves</span>
+      <a class="we-sidenav__item" href="#"><span class="we-dot" style="color:var(--we-hue-clay)"></span>Money</a>
+      <a class="we-sidenav__item" href="#"><span class="we-dot" style="color:var(--we-hue-olive)"></span>Cities</a>
+      <a class="we-sidenav__item" href="#"><span class="we-dot" style="color:var(--we-hue-sky)"></span>Long reads</a>
+    </nav>
+    <div class="side-foot"><span class="we-avatar we-avatar--sm">TT</span><span class="we-small" style="color:var(--we-ink-2)">Alex</span></div>
+  </aside>
+
+  <div style="display:flex;flex-direction:column;min-width:0">
+    <header class="we-topbar mobile">
+      <span class="we-wordmark" style="flex:1">margin</span>
+      <div class="we-topbar__actions">
+        <button class="we-btn we-btn--ghost we-btn--icon" aria-label="Search" data-icon="search"></button>
+        <button class="we-btn we-btn--ghost we-btn--icon" aria-label="Add" data-icon="plus"></button>
+      </div>
+      <span class="we-avatar we-avatar--sm topbar-avatar">TT</span>
+    </header>
+
+    <main>
+      <section class="hello">
+        <span class="we-eyebrow">Wednesday 2 December</span>
+        <h1 class="we-h1">Good evening, <span class="we-italic-accent">Alex</span></h1>
+        <p class="we-lead">Three pieces saved this week, about 42 minutes of quiet reading.</p>
+      </section>
+
+      <article class="we-card resume">
+        <div>
+          <div class="we-eyebrow we-card__eyebrow">Continue reading</div>
+          <h2 class="we-card__title">The slow return of the neighbourhood bookshop</h2>
+          <p class="we-card__body">Why small rooms full of paper keep outliving the forecasts.</p>
+          <div class="we-progress" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span style="width:62%"></span></div>
+        </div>
+        <div class="we-card__footer">
+          <span class="we-small we-num">62% · 7 min left</span>
+          <button class="we-btn">Resume</button>
+        </div>
+      </article>
+
+      <div class="section-head">
+        <h2 class="we-h2">Saved</h2>
+        <div class="we-segmented" role="tablist">
+          <button role="tab" aria-selected="true">All</button>
+          <button role="tab">Unread</button>
+          <button role="tab">Done</button>
+        </div>
+      </div>
+
+      <ul class="we-list">
+        <li><a class="we-row" href="#">
+          <span class="thumb t1">Essay</span>
+          <span class="we-row__main"><span class="we-row__title we-row__title--serif">Notes on compounding, and why patience is a skill</span><span class="we-row__meta">Long Money Review · 12 min</span></span>
+          <span class="we-row__trail"><svg class="we-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></span>
+        </a></li>
+        <li><a class="we-row" href="#">
+          <span class="thumb t2">City</span>
+          <span class="we-row__main"><span class="we-row__title we-row__title--serif">A walking guide to Mumbai’s old bookstalls</span><span class="we-row__meta">Field Notes · 9 min</span><span class="we-badge we-badge--accent"><span class="we-dot"></span>New</span></span>
+          <span class="we-row__trail"><svg class="we-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></span>
+        </a></li>
+        <li><a class="we-row" href="#">
+          <span class="thumb t3">Guide</span>
+          <span class="we-row__main"><span class="we-row__title we-row__title--serif">How to read a property contract without losing a weekend</span><span class="we-row__meta">Plain Terms · 15 min</span></span>
+          <span class="we-row__trail"><svg class="we-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></span>
+        </a></li>
+        <li><a class="we-row" href="#">
+          <span class="thumb t4">Story</span>
+          <span class="we-row__main"><span class="we-row__title we-row__title--serif">The last ferry out of Manly</span><span class="we-row__meta">Harbour Quarterly · 6 min</span><span class="we-badge we-badge--success">Finished</span></span>
+          <span class="we-row__trail"><svg class="we-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></span>
+        </a></li>
+      </ul>
+    </main>
+
+    <div class="toastwrap">
+      <div class="we-toast" role="status">
+        <svg class="we-toast__icon we-toast__icon--success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        <span class="we-toast__msg">Saved to your library</span>
+        <button class="we-toast__action">Undo</button>
+      </div>
+    </div>
+
+    <nav class="we-tabbar" aria-label="Main">
+      <a class="we-tab" href="#" aria-current="page" data-icon="home"><span>Today</span><span class="we-tab__dot"></span></a>
+      <a class="we-tab" href="#" data-icon="book"><span>Library</span><span class="we-tab__dot"></span></a>
+      <a class="we-tab" href="#" data-icon="note"><span>Notes</span><span class="we-tab__dot"></span></a>
+      <a class="we-tab" href="#" data-icon="user"><span>You</span><span class="we-tab__dot"></span></a>
+    </nav>
+  </div>
+
+  <aside class="rail">
+    <div class="we-card we-card--sunken">
+      <div class="art" id="art"></div>
+      <h3 class="we-card__title">Your week in reading</h3>
+      <p class="we-card__body" style="margin-bottom:var(--we-space-4)">A calm pace. You finished one long read and started two.</p>
+      <div class="stat"><span class="we-small">Minutes read</span><b class="we-num">138</b></div>
+      <div class="stat"><span class="we-small">Highlights</span><b class="we-num">11</b></div>
+      <div class="stat"><span class="we-small">Streak</span><b class="we-num">4 days</b></div>
+    </div>
+    <div class="we-card">
+      <div class="we-eyebrow we-card__eyebrow">From your notes</div>
+      <p class="we-prose" style="font-size:1.0625rem;margin:0;font-style:italic">“The best bookshops are arranged by someone who has opinions.”</p>
+      <p class="we-small" style="margin:var(--we-space-3) 0 0">Highlighted Monday</p>
+    </div>
+  </aside>
+</div>
+<script>document.getElementById('art').innerHTML = WE_ART_BOOK;</script>
+<script src="../packages/css/toast.js"></script>
+</body>
+</html>

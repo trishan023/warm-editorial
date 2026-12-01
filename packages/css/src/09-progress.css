@@ -1,0 +1,4 @@
+/* ---- Progress ----------------------------------------------------------- */
+.we-progress { height: 4px; border-radius: var(--we-radius-full); background: var(--we-line); overflow: hidden; }
+.we-progress > span { display: block; height: 100%; background: var(--we-accent); border-radius: inherit; transition: width var(--we-dur-slow) var(--we-ease-out); }
+

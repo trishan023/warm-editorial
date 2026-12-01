@@ -1,0 +1,15 @@
+/* ---- States: empty / loading / error / success ------------------------- */
+.we-state { display: grid; justify-items: center; text-align: center; gap: var(--we-space-3); padding: var(--we-space-10) var(--we-space-6); }
+.we-state__art { width: 96px; height: 72px; color: var(--we-ink-2); }
+.we-state__icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+.we-state__icon svg { width: 22px; height: 22px; }
+.we-state__icon--error { background: var(--we-error-soft); color: var(--we-error); }
+.we-state__icon--success { background: var(--we-success-soft); color: var(--we-success); }
+.we-state__title { font: 400 var(--we-text-h3)/var(--we-leading-snug) var(--we-font-serif); margin: 0; }
+.we-state__body { margin: 0; color: var(--we-ink-2); font-size: var(--we-text-ui); max-width: 30ch; line-height: var(--we-leading-ui); }
+.we-state__actions { display: flex; gap: var(--we-space-2); margin-top: var(--we-space-2); flex-wrap: wrap; justify-content: center; }
+.we-skeleton { background: linear-gradient(90deg, var(--we-sunken) 0%, color-mix(in oklab, var(--we-sunken) 60%, var(--we-line)) 50%, var(--we-sunken) 100%);
+  background-size: 200% 100%; animation: we-shimmer 1.4s var(--we-ease-in-out) infinite; border-radius: var(--we-radius-xs); }
+@keyframes we-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .we-skeleton, .we-spinner { animation-duration: 0s; } }
+

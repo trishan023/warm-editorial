@@ -1,0 +1,79 @@
+{
+  "name": "warm-editorial",
+  "version": "0.1.0-pre",
+  "description": "Warm Editorial design system: tokens, framework-free CSS components, a Tailwind/shadcn theme and thin React wrappers.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trishan023/warm-editorial.git"
+  },
+  "homepage": "https://trishan023.github.io/warm-editorial/",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "packages/css/icons.js",
+    "packages/css/toast.js"
+  ],
+  "files": [
+    "packages/css/*.css",
+    "packages/css/*.js",
+    "packages/css/fonts/",
+    "packages/css/src/",
+    "packages/tokens/tokens.json",
+    "packages/tokens/dist/",
+    "packages/react/dist/",
+    "packages/shadcn-theme/",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./packages/css/index.css",
+    "./css": "./packages/css/index.css",
+    "./index.css": "./packages/css/index.css",
+    "./fonts.css": "./packages/css/fonts.css",
+    "./tokens.css": "./packages/css/tokens.css",
+    "./components.css": "./packages/css/components.css",
+    "./icons.js": "./packages/css/icons.js",
+    "./toast.js": "./packages/css/toast.js",
+    "./fonts/*": "./packages/css/fonts/*",
+    "./tokens": {
+      "types": "./packages/tokens/dist/tokens.d.ts",
+      "import": "./packages/tokens/dist/tokens.js",
+      "require": "./packages/tokens/dist/tokens.cjs"
+    },
+    "./tokens.json": "./packages/tokens/tokens.json",
+    "./tailwind-preset": "./packages/shadcn-theme/tailwind-preset.cjs",
+    "./shadcn.css": "./packages/shadcn-theme/shadcn.css",
+    "./react": {
+      "types": "./packages/react/dist/index.d.ts",
+      "import": "./packages/react/dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "sync": "node scripts/sync-from-source.mjs",
+    "build:tokens": "node packages/tokens/build.mjs && cp packages/tokens/dist/tailwind-preset.cjs packages/tokens/dist/shadcn.css packages/shadcn-theme/",
+    "build:css": "node packages/css/build.mjs",
+    "build:react": "esbuild packages/react/src/index.ts --bundle --format=esm --platform=neutral --jsx=automatic --external:react --external:react/jsx-runtime --outfile=packages/react/dist/index.js && tsc -p packages/react/tsconfig.json",
+    "build": "npm run build:tokens && npm run build:css && npm run build:react",
+    "contrast": "node scripts/contrast.mjs",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
+  }
+}

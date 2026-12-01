@@ -1,0 +1,8 @@
+/* ---- Base --------------------------------------------------------------- */
+.we-root, .we-root body { background: var(--we-bg); color: var(--we-ink); }
+.we-root body { margin: 0; font: var(--we-weight-regular) var(--we-text-body)/var(--we-leading-ui) var(--we-font-sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-optical-sizing: auto; }
+.we-root *, .we-root *::before, .we-root *::after { box-sizing: border-box; }
+.we-root :focus-visible { outline: none; box-shadow: var(--we-focus-ring); }
+.we-root ::selection { background: var(--we-accent-soft); color: var(--we-ink); }
+

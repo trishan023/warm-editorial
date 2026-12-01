@@ -1,0 +1,6 @@
+/* ---- Spinner ------------------------------------------------------------ */
+.we-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent;
+  animation: we-spin .8s linear infinite; flex: none; }
+.we-spinner--lg { width: 28px; height: 28px; border-width: 2.5px; color: var(--we-accent); }
+@keyframes we-spin { to { transform: rotate(360deg); } }
+

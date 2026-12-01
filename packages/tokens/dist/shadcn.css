@@ -1,0 +1,60 @@
+/* Warm Editorial -> shadcn/ui variables. GENERATED. Import after tokens.css (or warm-editorial/css).
+   shadcn components read these; they point at --we-* so data-theme="dark" switches them too. */
+:root {
+  --background: var(--we-bg);
+  --foreground: var(--we-ink);
+  --card: var(--we-surface);
+  --card-foreground: var(--we-ink);
+  --popover: var(--we-raised);
+  --popover-foreground: var(--we-ink);
+  --primary: var(--we-primary);
+  --primary-foreground: var(--we-on-primary);
+  --secondary: var(--we-sunken);
+  --secondary-foreground: var(--we-ink);
+  --muted: var(--we-sunken);
+  --muted-foreground: var(--we-ink-3);
+  --accent: var(--we-accent-soft);
+  --accent-foreground: var(--we-accent-ink);
+  --destructive: var(--we-error);
+  --destructive-foreground: var(--we-surface);
+  --border: var(--we-line);
+  --input: var(--we-line-field);
+  --ring: var(--we-focus);
+  --radius: var(--we-radius-sm);
+}
+
+/* Tailwind v4: expose them as utilities (bg-background, text-clay-ink, font-serif, rounded-lg ...) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-clay: var(--we-accent);
+  --color-clay-strong: var(--we-accent-strong);
+  --color-clay-ink: var(--we-accent-ink);
+  --color-clay-soft: var(--we-accent-soft);
+  --font-serif: var(--we-font-serif);
+  --font-sans: var(--we-font-sans);
+  --font-mono: var(--we-font-mono);
+  --radius-xs: var(--we-radius-xs);
+  --radius-sm: var(--we-radius-sm);
+  --radius-md: var(--we-radius-md);
+  --radius-lg: var(--we-radius-lg);
+  --radius-xl: var(--we-radius-xl);
+}

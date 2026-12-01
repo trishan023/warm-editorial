@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warm Editorial</title>
+<link rel="stylesheet" href="packages/css/index.css">
+<style>
+  main { max-width: 720px; margin: 0 auto; padding: var(--we-space-12) var(--we-gutter) var(--we-space-20); display: grid; gap: var(--we-space-6); }
+  pre { margin: 0; padding: var(--we-space-4); background: var(--we-sunken); border-radius: var(--we-radius-md); overflow: auto; font: 13px/1.5 var(--we-font-mono); }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <span class="we-eyebrow">Design system · v0.1 (pre-release)</span>
+    <h1 class="we-display" style="margin:var(--we-space-3) 0 0">Warm <span class="we-italic-accent">Editorial</span></h1>
+    <p class="we-lead">Warm paper, a bookish serif, a precise sans and one clay accent. Plain CSS first, with a Tailwind/shadcn theme and React wrappers.</p>
+  </div>
+  <ul class="we-list">
+    <li><a class="we-row" href="docs/components.html"><span class="we-row__main"><span class="we-row__title">Component reference</span><span class="we-row__meta">Every component and state, light and dark</span></span></a></li>
+    <li><a class="we-row" href="docs/sample.html"><span class="we-row__main"><span class="we-row__title">Sample app screen</span><span class="we-row__meta">“Margin”, a reading list, mobile and desktop</span></span></a></li>
+    <li><a class="we-row" href="https://github.com/trishan023/warm-editorial"><span class="we-row__main"><span class="we-row__title">Source and README</span><span class="we-row__meta">github.com/trishan023/warm-editorial</span></span></a></li>
+  </ul>
+  <article class="we-card">
+    <div class="we-eyebrow we-card__eyebrow">Toast behaviour</div>
+    <h3 class="we-card__title">Try the toasts</h3>
+    <p class="we-card__body">Success toasts leave after 4 seconds, but wait while focused or hovered. Errors stay until you act.</p>
+    <div class="we-card__footer we-row-flex">
+      <button class="we-btn we-btn--secondary" onclick="weToast({message:'Saved to your library', variant:'success', action:{label:'Undo'}})">Success</button>
+      <button class="we-btn we-btn--secondary" onclick="weToast({message:'Couldn’t save. Check your connection.', variant:'error', action:{label:'Retry'}})">Error</button>
+      <button class="we-btn we-btn--ghost" onclick="const t=weToast({message:'Uploading photo…', variant:'loading'}); setTimeout(()=>t.update({message:'Photo uploaded', variant:'success'}),1500)">Loading</button>
+    </div>
+  </article>
+  <pre>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@main/packages/css/index.css"&gt;</pre>
+</main>
+<script src="packages/css/toast.js"></script>
+</body>
+</html>

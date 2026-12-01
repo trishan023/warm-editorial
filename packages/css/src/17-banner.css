@@ -1,0 +1,8 @@
+/* ---- Banner / inline alert --------------------------------------------- */
+.we-alert { display: flex; gap: var(--we-space-3); padding: var(--we-space-3) var(--we-space-4); border-radius: var(--we-radius-md); font-size: var(--we-text-ui); line-height: var(--we-leading-ui); }
+.we-alert svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.we-alert--info { background: var(--we-info-soft); color: var(--we-ink); } .we-alert--info svg { color: var(--we-info); }
+.we-alert--success { background: var(--we-success-soft); color: var(--we-ink); } .we-alert--success svg { color: var(--we-success); }
+.we-alert--warning { background: var(--we-warning-soft); color: var(--we-ink); } .we-alert--warning svg { color: var(--we-warning); }
+.we-alert--error { background: var(--we-error-soft); color: var(--we-ink); } .we-alert--error svg { color: var(--we-error); }
+

@@ -1,0 +1,9 @@
+/* ---- Side nav (desktop) ------------------------------------------------- */
+.we-sidenav { display: grid; gap: 2px; align-content: start; }
+.we-sidenav__item { display: flex; align-items: center; gap: var(--we-space-3); min-height: 38px; padding: 0 var(--we-space-3); border-radius: var(--we-radius-sm);
+  color: var(--we-ink-2); text-decoration: none; font: var(--we-weight-medium) var(--we-text-ui)/1 var(--we-font-sans); transition: background-color var(--we-dur-fast) var(--we-ease-out); }
+.we-sidenav__item svg { width: 18px; height: 18px; }
+.we-sidenav__item:hover { background: var(--we-sunken); color: var(--we-ink); }
+.we-sidenav__item[aria-current="page"] { background: var(--we-sunken); color: var(--we-ink); }
+.we-sidenav__label { padding: var(--we-space-5) var(--we-space-3) var(--we-space-2); }
+

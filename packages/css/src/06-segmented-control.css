@@ -1,0 +1,9 @@
+/* ---- Segmented control / chips ----------------------------------------- */
+.we-segmented { display: inline-flex; padding: 3px; gap: 2px; background: var(--we-sunken); border-radius: var(--we-radius-sm); }
+.we-segmented button { min-height: 34px; padding: 0 var(--we-space-4); border: 0; border-radius: 6px; background: transparent; color: var(--we-ink-2);
+  font: var(--we-weight-medium) var(--we-text-small)/1 var(--we-font-sans); cursor: pointer; transition: background-color var(--we-dur-base) var(--we-ease-out), color var(--we-dur-base) var(--we-ease-out); }
+.we-segmented button[aria-selected="true"] { background: var(--we-surface); color: var(--we-ink); box-shadow: var(--we-shadow-sm); }
+.we-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 var(--we-space-3); border-radius: var(--we-radius-full);
+  border: 1px solid var(--we-line-strong); background: transparent; color: var(--we-ink-2); font: var(--we-weight-medium) var(--we-text-small)/1 var(--we-font-sans); cursor: pointer; }
+.we-chip[aria-pressed="true"] { background: var(--we-ink); color: var(--we-bg); border-color: var(--we-ink); }
+

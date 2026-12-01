@@ -1,0 +1,5 @@
+/* ---- Avatar ------------------------------------------------------------- */
+.we-avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; overflow: hidden;
+  background: var(--we-hue-oat); color: #3A3833; font: var(--we-weight-semibold) var(--we-text-small)/1 var(--we-font-sans); }
+.we-avatar--sm { width: 28px; height: 28px; font-size: 11px; }
+

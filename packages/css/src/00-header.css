@@ -1,0 +1,7 @@
+/* ==========================================================================
+   Warm Editorial — components (v0.1). Requires tokens.css (+ fonts.css).
+   Naming: .we-<block>, .we-<block>__<part>, .we-<block>--<variant>,
+   state via native attributes ([disabled], [aria-invalid], [aria-selected],
+   [aria-current], [aria-busy]) or .is-<state> for demo/forced states.
+   ========================================================================== */
+

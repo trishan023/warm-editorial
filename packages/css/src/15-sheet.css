@@ -1,0 +1,19 @@
+/* ---- Sheet / modal ------------------------------------------------------ */
+.we-scrim { position: fixed; inset: 0; background: var(--we-overlay); z-index: 40; animation: we-fade var(--we-dur-slow) var(--we-ease-out); }
+.we-sheet { position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; max-height: 90dvh; overflow: auto; background: var(--we-raised);
+  border-radius: var(--we-radius-xl) var(--we-radius-xl) 0 0; padding: var(--we-space-2) var(--we-gutter) calc(var(--we-space-6) + env(safe-area-inset-bottom));
+  box-shadow: var(--we-shadow-lg); animation: we-rise var(--we-dur-slow) var(--we-ease-rise); }
+.we-sheet__grabber { width: 36px; height: 4px; border-radius: 2px; background: var(--we-line-strong); margin: 0 auto var(--we-space-4); }
+.we-sheet__title { font: 400 var(--we-text-h2)/var(--we-leading-snug) var(--we-font-serif); letter-spacing: var(--we-track-heading); margin: 0 0 var(--we-space-2); }
+.we-sheet__actions { display: grid; gap: var(--we-space-2); margin-top: var(--we-space-6); }
+.we-modal { position: fixed; z-index: 41; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(480px, calc(100vw - 32px)); background: var(--we-raised);
+  border-radius: var(--we-radius-xl); padding: var(--we-space-6); box-shadow: var(--we-shadow-lg); animation: we-pop var(--we-dur-slow) var(--we-ease-rise); }
+.we-modal .we-sheet__actions { grid-auto-flow: column; justify-content: end; }
+/* demo container: renders a sheet/modal in-flow inside a frame */
+.we-frame { position: relative; overflow: hidden; border-radius: var(--we-radius-lg); border: 1px solid var(--we-line); background: var(--we-bg); transform: translateZ(0); }
+.we-frame .we-scrim, .we-frame .we-sheet, .we-frame .we-modal { position: absolute; }
+.we-frame .we-modal { width: calc(100% - 32px); }
+@keyframes we-fade { from { opacity: 0; } }
+@keyframes we-rise { from { transform: translateY(24px); opacity: 0; } }
+@keyframes we-pop  { from { transform: translate(-50%,-48%) scale(.98); opacity: 0; } }
+
