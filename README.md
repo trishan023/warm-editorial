@@ -137,7 +137,7 @@ npm run contrast  # WCAG check of the main pairs
 npm test          # Playwright (CHROME_PATH=/usr/bin/google-chrome to use a local Chrome)
 ```
 
-**Visual tests** screenshot `docs/components.html` at 390 and 1280 px in light and dark. Until the CSS is final, missing baselines are written rather than failing; set `WE_VISUAL_STRICT=1` to fail on any missing or changed screenshot. Refresh baselines with `npm run test:update`.
+**Visual tests** screenshot `docs/components.html` at 390 and 1280 px in light and dark. They fail on any diff once baselines are committed in `tests/__screenshots__/`. Until the CSS is final there are no baselines, so they skip (set `WE_VISUAL_STRICT=1` to make a missing baseline fail). Create or refresh baselines with `npm run test:update`, ideally from the CI runner's output (artifact `playwright-report`) so fonts render the same.
 
 **Versioning:** token or class renames are major, new components minor, visual fixes patch. Never move a released tag.
 
