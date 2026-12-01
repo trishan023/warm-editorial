@@ -1,0 +1,11 @@
+/* ---- Accessibility preferences ----------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .we-skeleton { animation: none; }
+  .we-spinner { animation-duration: 1.6s; }           /* still shows progress, more gently */
+  .we-sheet, .we-toast, .we-modal { animation-name: we-fade; } /* fade instead of rise */
+  .we-btn:active, .we-card--interactive:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .we-topbar, .we-tabbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+

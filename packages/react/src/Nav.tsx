@@ -11,13 +11,15 @@ export function TopBar({ title, wordmark, leading, actions, scrolled, className,
     </header>
   );
 }
-export type Tab = { key: string; label: React.ReactNode; icon?: React.ReactNode; href?: string; onClick?: () => void };
+/** `unread` shows the clay dot on the icon; give `unreadLabel` (e.g. "Notes, 2 unread") so screen readers hear it. */
+export type Tab = { key: string; label: React.ReactNode; icon?: React.ReactNode; href?: string; onClick?: () => void; unread?: boolean; unreadLabel?: string };
 export function TabBar({ tabs, current, className, ...rest }: React.HTMLAttributes<HTMLElement> & { tabs: Tab[]; current: string }) {
   return (
     <nav className={cx('we-tabbar', className)} {...rest}>
       {tabs.map(t => (
-        <a key={t.key} className="we-tab" href={t.href} onClick={t.onClick} aria-current={t.key === current ? 'page' : undefined}>
-          {t.icon}<span>{t.label}</span><span className="we-tab__dot" />
+        <a key={t.key} className="we-tab" href={t.href} onClick={t.onClick} aria-current={t.key === current ? 'page' : undefined}
+          aria-label={t.unread ? t.unreadLabel : undefined}>
+          {t.icon}<span>{t.label}</span>{t.unread && <span className="we-tab__dot" />}
         </a>
       ))}
     </nav>

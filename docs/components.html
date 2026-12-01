@@ -10,28 +10,31 @@
 <script src="../packages/css/icons.js"></script>
 <style>
   .doc { max-width: 1120px; margin: 0 auto; padding: 0 var(--we-gutter) var(--we-space-20); }
-  .doc-head { padding: var(--we-space-10) 0 var(--we-space-6); border-bottom: 1px solid var(--we-line); display: flex; gap: var(--we-space-4); align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  .doc-head { padding: max(var(--we-space-10), var(--we-safe-top)) 0 var(--we-space-8); border-bottom: var(--we-hairline) solid var(--we-line); display: flex; gap: var(--we-space-4); align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
   .doc-head .we-lead { margin-top: var(--we-space-3); max-width: 52ch; }
-  .sec { padding: var(--we-space-10) 0 0; }
-  .sec > header { display: flex; align-items: baseline; gap: var(--we-space-3); margin-bottom: var(--we-space-5); }
-  .sec > header code { font: 12px var(--we-font-mono); color: var(--we-ink-3); }
-  .grid { display: grid; gap: var(--we-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .sec { padding: var(--we-space-16) 0 0; }
+  .sec > header { display: flex; align-items: baseline; gap: var(--we-space-1) var(--we-space-3); flex-wrap: wrap; margin-bottom: var(--we-space-6); }
+  .sec > header code { font: .75rem var(--we-font-mono); color: var(--we-ink-3); }
+  .grid { display: grid; gap: var(--we-space-8) var(--we-space-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
   .grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
-  .demo { border: 1px dashed var(--we-line-strong); border-radius: var(--we-radius-md); padding: var(--we-space-4); display: grid; gap: var(--we-space-3); align-content: start; }
-  .demo > .cap { font: 500 11px/1 var(--we-font-mono); color: var(--we-ink-3); letter-spacing: .02em; }
-  .sw { display: grid; grid-template-columns: 40px 1fr auto; gap: var(--we-space-3); align-items: center; padding: var(--we-space-2) 0; border-top: 1px solid var(--we-line); }
+  .demo { display: grid; gap: var(--we-space-3); align-content: start; padding-top: var(--we-space-3); border-top: var(--we-hairline) solid var(--we-line); }
+  .demo > .cap { font: var(--we-weight-medium) var(--we-text-small)/1.3 var(--we-font-sans); letter-spacing: var(--we-track-small); color: var(--we-ink-3); }
+  .demo > .cap code { font: .75rem var(--we-font-mono); color: var(--we-ink-3); }
+  .sw { display: grid; grid-template-columns: 40px 1fr auto; gap: var(--we-space-3); align-items: center; padding: var(--we-space-2) 0; border-top: var(--we-hairline) solid var(--we-line); }
   .sw:first-of-type { border-top: 0; }
-  .sw i { width: 40px; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+  .sw i { width: 40px; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 var(--we-hairline) rgb(127 127 127 / .35); }
   .sw b { font: 500 var(--we-text-small)/1.2 var(--we-font-sans); display: block; }
-  .sw small { font: 11px var(--we-font-mono); color: var(--we-ink-3); }
-  .sw em { font: 500 11px var(--we-font-mono); font-style: normal; color: var(--we-ink-2); text-align: right; }
-  .type-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--we-space-4); align-items: baseline; padding: var(--we-space-3) 0; border-top: 1px solid var(--we-line); }
-  .type-row .cap { font: 11px/1.4 var(--we-font-mono); color: var(--we-ink-3); }
+  .sw small { font: .6875rem var(--we-font-mono); color: var(--we-ink-3); }
+  .sw em { font: 500 .75rem var(--we-font-sans); font-style: normal; font-variant-numeric: tabular-nums; color: var(--we-ink-2); text-align: right; }
+  .type-row { display: grid; grid-template-columns: 140px 1fr; gap: var(--we-space-4); align-items: baseline; padding: var(--we-space-3) 0; border-top: var(--we-hairline) solid var(--we-line); }
+  .type-row:first-child { border-top: 0; }
+  .type-row .cap { font: .75rem/1.4 var(--we-font-sans); color: var(--we-ink-3); }
   @media (max-width: 600px) { .type-row { grid-template-columns: 1fr; gap: var(--we-space-1); } }
   .phone { height: 300px; }
   .phone-content { padding: var(--we-space-4) var(--we-gutter); display: grid; gap: var(--we-space-3); }
   .modal-frame { height: 300px; }
   .theme-toggle { display: inline-flex; }
+  .demo > .we-segmented { justify-self: start; }
 </style>
 </head>
 <body>
@@ -39,8 +42,8 @@
 
   <header class="doc-head">
     <div>
-      <span class="we-eyebrow">Design system · v0.1</span>
-      <h1 class="we-display" style="margin-top:var(--we-space-3)">Warm <span class="we-italic-accent">Editorial</span></h1>
+      <span class="we-eyebrow">Design system · v0.2</span>
+      <h1 class="we-display" style="margin-top:var(--we-space-2)">Warm <span class="we-italic-accent">Editorial</span></h1>
       <p class="we-lead">Every component and state, built on <code class="we-code">tokens.css</code> and <code class="we-code">components.css</code>. Add <code class="we-code">?theme=dark</code> or use the switch.</p>
     </div>
     <div class="we-segmented theme-toggle" role="tablist" aria-label="Theme">
@@ -61,15 +64,15 @@
   <section class="sec">
     <header><h2 class="we-h2">Type</h2><code>Source Serif 4 · DM Sans · JetBrains Mono</code></header>
     <div class="we-card">
-      <div class="type-row"><span class="cap">display · serif 36→56</span><span class="we-display">Read slowly, decide well</span></div>
-      <div class="type-row"><span class="cap">h1 · serif 30→40</span><span class="we-h1">Good evening</span></div>
-      <div class="type-row"><span class="cap">h2 · serif 24→28</span><span class="we-h2">This week</span></div>
-      <div class="type-row"><span class="cap">h3 · sans 600 20</span><span class="we-h3">Account settings</span></div>
-      <div class="type-row"><span class="cap">lead · serif 18/1.55</span><span class="we-lead">Long-form reading text sits in the serif, with generous leading and a 640px measure.</span></div>
-      <div class="type-row"><span class="cap">ui · sans 15</span><span>Interface labels, buttons and lists use the sans.</span></div>
-      <div class="type-row"><span class="cap">small · sans 13</span><span class="we-small">Meta, captions, timestamps</span></div>
-      <div class="type-row"><span class="cap">eyebrow · 12 caps</span><span class="we-eyebrow">Continue reading</span></div>
-      <div class="type-row"><span class="cap">mono · 14</span><span class="we-mono">npm i @trishan/warm-editorial</span></div>
+      <div class="type-row"><span class="cap">Display · serif 36–56</span><span class="we-display">Read slowly, decide well</span></div>
+      <div class="type-row"><span class="cap">H1 · serif 30–40</span><span class="we-h1">Good evening</span></div>
+      <div class="type-row"><span class="cap">H2 · serif 24–28</span><span class="we-h2">This week</span></div>
+      <div class="type-row"><span class="cap">H3 · sans semibold 20</span><span class="we-h3">Account settings</span></div>
+      <div class="type-row"><span class="cap">Lead · serif 18/28</span><span class="we-lead">Long-form reading text sits in the serif, with generous leading and a 640px measure.</span></div>
+      <div class="type-row"><span class="cap">UI · sans 15</span><span>Interface labels, buttons and lists use the sans.</span></div>
+      <div class="type-row"><span class="cap">Small · sans 13</span><span class="we-small">Meta, captions, timestamps</span></div>
+      <div class="type-row"><span class="cap">Section label · 13 medium</span><span class="we-eyebrow">Continue reading</span></div>
+      <div class="type-row"><span class="cap">Mono · 14</span><span class="we-mono">npm i github:trishan023/warm-editorial</span></div>
     </div>
   </section>
 
@@ -77,20 +80,20 @@
   <section class="sec">
     <header><h2 class="we-h2">Buttons</h2><code>.we-btn</code></header>
     <div class="grid">
-      <div class="demo"><span class="cap">primary (default)</span>
+      <div class="demo"><span class="cap">Primary · one per screen</span>
         <div class="we-row-flex"><button class="we-btn">Save</button><button class="we-btn is-hover">Hover</button><button class="we-btn is-focus">Focus</button></div>
-        <div class="we-row-flex"><button class="we-btn is-active">Pressed</button><button class="we-btn" disabled>Disabled</button><button class="we-btn" aria-busy="true"><span class="we-spinner"></span>Saving</button></div></div>
-      <div class="demo"><span class="cap">--accent (one per screen)</span>
+        <div class="we-row-flex"><button class="we-btn is-active">Pressed</button><button class="we-btn" disabled>Disabled</button><button class="we-btn" aria-busy="true">Save<span class="we-spinner"></span></button></div></div>
+      <div class="demo"><span class="cap">Accent · for a single invitation, never beside a primary</span>
         <div class="we-row-flex"><button class="we-btn we-btn--accent">Start reading</button><button class="we-btn we-btn--accent is-hover">Hover</button></div>
         <div class="we-row-flex"><button class="we-btn we-btn--accent is-focus">Focus</button><button class="we-btn we-btn--accent" disabled>Disabled</button></div></div>
-      <div class="demo"><span class="cap">--secondary · --ghost</span>
+      <div class="demo"><span class="cap">Secondary and ghost</span>
         <div class="we-row-flex"><button class="we-btn we-btn--secondary">Cancel</button><button class="we-btn we-btn--secondary is-hover">Hover</button><button class="we-btn we-btn--secondary" disabled>Disabled</button></div>
         <div class="we-row-flex"><button class="we-btn we-btn--ghost">Skip</button><button class="we-btn we-btn--ghost is-hover">Hover</button><button class="we-btn we-btn--ghost is-focus">Focus</button></div></div>
-      <div class="demo"><span class="cap">--danger · sizes · icon</span>
+      <div class="demo"><span class="cap">Danger, sizes and icons · small keeps a 44px hit area</span>
         <div class="we-row-flex"><button class="we-btn we-btn--danger">Delete</button><button class="we-btn we-btn--danger is-hover">Hover</button></div>
-        <div class="we-row-flex"><button class="we-btn we-btn--sm">Small 36</button><button class="we-btn">Medium 44</button><button class="we-btn we-btn--lg">Large 52</button></div>
+        <div class="we-row-flex"><button class="we-btn we-btn--sm we-btn--secondary">Small</button><button class="we-btn we-btn--secondary">Medium</button><button class="we-btn we-btn--lg we-btn--secondary">Large</button></div>
         <div class="we-row-flex"><button class="we-btn we-btn--icon we-btn--secondary" aria-label="Add" data-icon="plus"></button><button class="we-btn we-btn--icon we-btn--ghost" aria-label="Search" data-icon="search"></button><button class="we-btn we-btn--secondary" data-icon="plus">With icon</button></div></div>
-      <div class="demo"><span class="cap">--block (mobile primary action)</span>
+      <div class="demo"><span class="cap">Full width · mobile primary action</span>
         <button class="we-btn we-btn--block we-btn--lg">Continue</button>
         <button class="we-btn we-btn--block we-btn--lg we-btn--ghost">Not now</button></div>
     </div>
@@ -100,29 +103,31 @@
   <section class="sec">
     <header><h2 class="we-h2">Inputs</h2><code>.we-field · .we-input · .we-select · .we-textarea</code></header>
     <div class="grid">
-      <div class="demo"><span class="cap">default · placeholder</span>
+      <div class="demo"><span class="cap">Default and placeholder</span>
         <label class="we-field"><span class="we-label">First name</span><input class="we-input" value="Priya"></label>
         <label class="we-field"><span class="we-label">Email</span><input class="we-input" placeholder="you@example.com"><span class="we-help">We’ll only use this for receipts.</span></label></div>
-      <div class="demo"><span class="cap">focus · error</span>
+      <div class="demo"><span class="cap">Focus and error</span>
         <label class="we-field"><span class="we-label">City</span><input class="we-input is-focus" value="Mumbai"></label>
         <label class="we-field we-field--error"><span class="we-label">Amount</span><input class="we-input we-num" aria-invalid="true" value="12,0O0"><span class="we-help">Use numbers only, like 12000.</span></label></div>
-      <div class="demo"><span class="cap">disabled · with icon</span>
+      <div class="demo"><span class="cap">Disabled and with icon</span>
         <label class="we-field"><span class="we-label">Account ID</span><input class="we-input" value="WE-20431" disabled></label>
         <div class="we-input-group" data-icon="search"><input class="we-input" placeholder="Search your library" aria-label="Search"></div></div>
-      <div class="demo"><span class="cap">select · default / error / disabled</span>
+      <div class="demo"><span class="cap">Select: default, error, disabled</span>
         <label class="we-field"><span class="we-label">Currency</span><select class="we-select"><option>A$ Australian dollar</option><option>₹ Indian rupee</option></select></label>
         <label class="we-field we-field--error"><span class="we-label">Country</span><select class="we-select" aria-invalid="true"><option>Choose one</option></select><span class="we-help">Pick a country to continue.</span></label>
         <select class="we-select" disabled aria-label="Locked"><option>Locked</option></select></div>
-      <div class="demo"><span class="cap">textarea</span>
+      <div class="demo"><span class="cap">Text area</span>
         <label class="we-field"><span class="we-label">One-liner</span><textarea class="we-textarea" placeholder="Knows every bookstore, and the best coffee next to it."></textarea><span class="we-help">Up to 80 characters.</span></label></div>
-      <div class="demo"><span class="cap">checkbox · switch</span>
+      <div class="demo"><span class="cap">Checkbox and switch</span>
         <label class="we-check"><input type="checkbox" checked>She agreed to be shown</label>
         <label class="we-check"><input type="checkbox">Email me a weekly digest</label>
         <label class="we-check" style="justify-content:space-between"><span>Dark theme</span><input class="we-switch" type="checkbox" checked></label>
-        <label class="we-check" style="justify-content:space-between"><span>Notifications</span><input class="we-switch" type="checkbox"></label></div>
-      <div class="demo"><span class="cap">segmented · chips</span>
+        <label class="we-check" style="justify-content:space-between"><span>Notifications</span><input class="we-switch" type="checkbox"></label>
+        <label class="we-check" style="justify-content:space-between"><span>Sync (unavailable)</span><input class="we-switch" type="checkbox" disabled></label>
+        <label class="we-check"><input type="checkbox" disabled>Locked option</label></div>
+      <div class="demo"><span class="cap">Segmented control and chips</span>
         <div class="we-segmented" role="tablist"><button role="tab" aria-selected="true">Week</button><button role="tab">Month</button><button role="tab">Year</button></div>
-        <div class="we-row-flex"><button class="we-chip" aria-pressed="true">All</button><button class="we-chip">Australia</button><button class="we-chip">India</button></div></div>
+        <div class="we-row-flex"><button class="we-chip" aria-pressed="true">All</button><button class="we-chip">Australia</button><button class="we-chip">India</button><button class="we-chip" disabled>Other</button></div></div>
     </div>
   </section>
 
@@ -130,13 +135,13 @@
   <section class="sec">
     <header><h2 class="we-h2">Badges & alerts</h2><code>.we-badge · .we-alert</code></header>
     <div class="grid">
-      <div class="demo"><span class="cap">badge variants</span>
+      <div class="demo"><span class="cap">Badges</span>
         <div class="we-row-flex"><span class="we-badge">Draft</span><span class="we-badge we-badge--accent"><span class="we-dot"></span>New</span><span class="we-badge we-badge--success">Paid</span><span class="we-badge we-badge--warning">Due soon</span><span class="we-badge we-badge--error">Overdue</span><span class="we-badge we-badge--info">Beta</span><span class="we-badge we-badge--outline">12 items</span></div></div>
-      <div class="demo"><span class="cap">inline alerts</span>
+      <div class="demo"><span class="cap">Inline alerts</span>
         <div class="we-alert we-alert--info" data-icon="info"><span>Rates refresh every Friday.</span></div>
         <div class="we-alert we-alert--success" data-icon="check"><span>Your changes are saved.</span></div>
         <div class="we-alert we-alert--warning" data-icon="alert"><span>Insurance renews in 9 days.</span></div>
-        <div class="we-alert we-alert--error" data-icon="alert"><span>Couldn’t reach the bank. Try again soon.</span></div></div>
+        <div class="we-alert we-alert--error" data-icon="alert"><span>Couldn’t reach the bank. Try again soon, or <a class="we-link" href="#">check the status page</a>.</span></div></div>
     </div>
   </section>
 
@@ -144,12 +149,12 @@
   <section class="sec">
     <header><h2 class="we-h2">Cards</h2><code>.we-card</code></header>
     <div class="grid grid--wide">
-      <article class="we-card"><div class="we-eyebrow we-card__eyebrow">Default</div><h3 class="we-card__title">The slow return of the bookshop</h3><p class="we-card__body">Surface on paper with a hairline border. No shadow.</p>
+      <article class="we-card"><span class="we-eyebrow we-card__eyebrow">Default</span><h3 class="we-card__title">The slow return of the bookshop</h3><p class="we-card__body">Surface on paper with a hairline border and no shadow.</p>
         <div class="we-progress"><span style="width:62%"></span></div>
         <div class="we-card__footer"><span class="we-small">62% · 7 min left</span><button class="we-btn we-btn--sm">Resume</button></div></article>
-      <article class="we-card we-card--sunken"><div class="we-eyebrow we-card__eyebrow">--sunken</div><h3 class="we-card__title">Your week in reading</h3><p class="we-card__body">For secondary panels and summaries.</p></article>
-      <article class="we-card we-card--accent"><div class="we-eyebrow we-card__eyebrow" style="color:var(--we-accent-ink)">--accent</div><h3 class="we-card__title">One highlight per screen</h3><p class="we-card__body" style="color:var(--we-ink)">Tinted clay for a single moment of emphasis.</p></article>
-      <article class="we-card we-card--interactive is-hover"><div class="we-eyebrow we-card__eyebrow">--interactive · hover</div><h3 class="we-card__title">Mumbai bookstalls</h3><p class="we-card__body">Border darkens on hover, scales 0.995 on press.</p></article>
+      <article class="we-card we-card--sunken"><span class="we-eyebrow we-card__eyebrow">Sunken</span><h3 class="we-card__title">Your week in reading</h3><p class="we-card__body">For secondary panels and summaries.</p></article>
+      <article class="we-card we-card--accent"><span class="we-eyebrow we-card__eyebrow" style="color:var(--we-accent-ink)">Accent</span><h3 class="we-card__title">One highlight per screen</h3><p class="we-card__body" style="color:var(--we-ink)">Tinted clay for a single moment of emphasis.</p></article>
+      <article class="we-card we-card--interactive is-hover"><span class="we-eyebrow we-card__eyebrow">Interactive, hover</span><h3 class="we-card__title">Mumbai bookstalls</h3><p class="we-card__body">The border darkens on hover and the card settles slightly when pressed.</p></article>
     </div>
   </section>
 
@@ -158,14 +163,14 @@
     <header><h2 class="we-h2">List rows</h2><code>.we-list · .we-row</code></header>
     <div class="grid grid--wide">
       <ul class="we-list">
-        <li><a class="we-row" href="#"><span class="we-row__icon" data-icon="home"></span><span class="we-row__main"><span class="we-row__title">Default row</span><span class="we-row__meta">Secondary line</span></span><span class="we-row__trail">A$1,240<svg class="we-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></span></a></li>
-        <li><a class="we-row is-hover" href="#"><span class="we-row__icon" data-icon="book"></span><span class="we-row__main"><span class="we-row__title">Hover / pressed</span><span class="we-row__meta">Sunken wash</span></span><span class="we-row__trail"><svg class="we-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></span></a></li>
+        <li><a class="we-row" href="#"><span class="we-row__icon" data-icon="home"></span><span class="we-row__main"><span class="we-row__title">Default row</span><span class="we-row__meta">Secondary line</span></span><span class="we-row__trail">A$1,240<svg class="we-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 6 6 6-6 6"/></svg></span></a></li>
+        <li><a class="we-row is-hover" href="#"><span class="we-row__icon" data-icon="book"></span><span class="we-row__main"><span class="we-row__title">Hover / pressed</span><span class="we-row__meta">Sunken wash</span></span><span class="we-row__trail"><svg class="we-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 6 6 6-6 6"/></svg></span></a></li>
         <li><a class="we-row" href="#" aria-selected="true"><span class="we-row__icon" data-icon="check"></span><span class="we-row__main"><span class="we-row__title">Selected</span><span class="we-row__meta">Accent-soft wash</span></span><span class="we-row__trail"><span class="we-badge we-badge--accent">Current</span></span></a></li>
         <li><div class="we-row" aria-disabled="true"><span class="we-row__icon" data-icon="note"></span><span class="we-row__main"><span class="we-row__title">Disabled</span><span class="we-row__meta">Not available yet</span></span></div></li>
       </ul>
       <ul class="we-list">
         <li><div class="we-row"><span class="we-avatar">PM</span><span class="we-row__main"><span class="we-row__title">Priya · Mumbai</span><span class="we-row__meta">Recommended by Ananya</span></span><span class="we-row__trail"><button class="we-btn we-btn--ghost we-btn--icon we-btn--sm" aria-label="More" data-icon="more"></button></span></div></li>
-        <li><div class="we-row"><span class="we-avatar" style="background:var(--we-hue-peach)">SL</span><span class="we-row__main"><span class="we-row__title we-row__title--serif">Sophie · London</span><span class="we-row__meta">Serif title variant</span></span><span class="we-row__trail"><span class="we-badge we-badge--success">Agreed</span></span></div></li>
+        <li><div class="we-row"><span class="we-avatar" style="background:var(--we-hue-peach);color:#3A3833">SL</span><span class="we-row__main"><span class="we-row__title we-row__title--serif">Sophie · London</span><span class="we-row__meta">Serif title variant</span></span><span class="we-row__trail"><span class="we-badge we-badge--success">Agreed</span></span></div></li>
         <li><label class="we-row"><span class="we-row__main"><span class="we-row__title">Toggle row</span><span class="we-row__meta">Switch as trailing control</span></span><input class="we-switch" type="checkbox" checked></label></li>
       </ul>
     </div>
@@ -175,14 +180,14 @@
   <section class="sec">
     <header><h2 class="we-h2">Navigation</h2><code>.we-topbar · .we-tabbar · .we-sidenav</code></header>
     <div class="grid">
-      <div class="demo"><span class="cap">top bar · wordmark</span>
+      <div class="demo"><span class="cap">Top bar with wordmark</span>
         <div class="we-frame"><header class="we-topbar" style="position:relative"><span class="we-wordmark" style="flex:1">ledger</span><div class="we-topbar__actions"><button class="we-btn we-btn--ghost we-btn--icon" aria-label="Search" data-icon="search"></button><button class="we-btn we-btn--ghost we-btn--icon" aria-label="Settings" data-icon="settings"></button></div></header></div></div>
-      <div class="demo"><span class="cap">top bar · back + title · scrolled</span>
-        <div class="we-frame"><header class="we-topbar is-scrolled" style="position:relative;padding-left:var(--we-space-2)"><button class="we-btn we-btn--ghost we-btn--icon" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button><span class="we-topbar__title we-topbar__title--center">Settings</span><button class="we-btn we-btn--ghost we-btn--sm">Done</button></header></div></div>
-      <div class="demo"><span class="cap">tab bar · text + icon, dot on current</span>
-        <div class="we-frame"><nav class="we-tabbar" style="position:relative"><a class="we-tab" aria-current="page" data-icon="home"><span>Today</span><span class="we-tab__dot"></span></a><a class="we-tab" data-icon="book"><span>Library</span><span class="we-tab__dot"></span></a><a class="we-tab" data-icon="note"><span>Notes</span><span class="we-tab__dot"></span></a><a class="we-tab" data-icon="user"><span>You</span><span class="we-tab__dot"></span></a></nav></div></div>
-      <div class="demo"><span class="cap">side nav (≥1024px)</span>
-        <nav class="we-sidenav"><a class="we-sidenav__item" aria-current="page" data-icon="home">Today</a><a class="we-sidenav__item" data-icon="book">Library</a><a class="we-sidenav__item" data-icon="note">Notes</a><span class="we-eyebrow we-sidenav__label">Shelves</span><a class="we-sidenav__item"><span class="we-dot" style="color:var(--we-hue-clay)"></span>Money</a></nav></div>
+      <div class="demo"><span class="cap">Top bar with back, title and hairline when scrolled</span>
+        <div class="we-frame"><header class="we-topbar is-scrolled" style="position:relative;padding-left:var(--we-space-2)"><button class="we-btn we-btn--ghost we-btn--icon" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button><span class="we-topbar__title we-topbar__title--center">Settings</span><button class="we-btn we-btn--ghost we-btn--sm">Done</button></header></div></div>
+      <div class="demo"><span class="cap">Tab bar · current tab is ink and heavier, dot means unread</span>
+        <div class="we-frame"><nav class="we-tabbar" style="position:relative"><a class="we-tab" href="#" aria-current="page" data-icon="home"><span>Today</span></a><a class="we-tab" href="#" data-icon="book"><span>Library</span></a><a class="we-tab" href="#" data-icon="note" aria-label="Notes, 2 unread"><span>Notes</span><span class="we-tab__dot"></span></a><a class="we-tab" href="#" data-icon="user"><span>You</span></a></nav></div></div>
+      <div class="demo"><span class="cap">Side nav · 1024px and wider</span>
+        <nav class="we-sidenav"><a class="we-sidenav__item" href="#" aria-current="page" data-icon="home">Today</a><a class="we-sidenav__item" href="#" data-icon="book">Library</a><a class="we-sidenav__item" href="#" data-icon="note">Notes</a><span class="we-eyebrow we-sidenav__label">Shelves</span><a class="we-sidenav__item" href="#"><span class="we-dot" style="color:var(--we-hue-clay)"></span>Money</a></nav></div>
     </div>
   </section>
 
@@ -190,18 +195,18 @@
   <section class="sec">
     <header><h2 class="we-h2">Sheet, modal, toast</h2><code>.we-sheet · .we-modal · .we-toast</code></header>
     <div class="grid">
-      <div class="demo"><span class="cap">bottom sheet (mobile)</span>
+      <div class="demo"><span class="cap">Bottom sheet · mobile</span>
         <div class="we-frame phone"><div class="phone-content"><div class="we-skeleton" style="height:20px;width:60%"></div><div class="we-skeleton" style="height:12px"></div><div class="we-skeleton" style="height:12px;width:80%"></div></div>
           <div class="we-scrim"></div>
           <div class="we-sheet" role="dialog" aria-label="Remove"><div class="we-sheet__grabber"></div><h3 class="we-sheet__title">Remove Priya?</h3><p class="we-body" style="margin:0">She’ll disappear from the globe straight away.</p>
             <div class="we-sheet__actions"><button class="we-btn we-btn--block">Remove</button><button class="we-btn we-btn--block we-btn--ghost">Keep</button></div></div></div></div>
-      <div class="demo"><span class="cap">modal (desktop)</span>
+      <div class="demo"><span class="cap">Modal · desktop</span>
         <div class="we-frame modal-frame"><div class="we-scrim"></div>
           <div class="we-modal" role="dialog" aria-label="Rename" style="padding:var(--we-space-5)"><h3 class="we-sheet__title">Rename shelf</h3><input class="we-input" value="Long reads" aria-label="Shelf name">
             <div class="we-sheet__actions"><button class="we-btn we-btn--ghost">Cancel</button><button class="we-btn">Save</button></div></div></div></div>
-      <div class="demo"><span class="cap">toasts · success / error / loading</span>
-        <div class="we-toast" role="status"><svg class="we-toast__icon we-toast__icon--success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="we-toast__msg">Saved to your library</span><button class="we-toast__action">Undo</button></div>
-        <div class="we-toast" role="alert"><svg class="we-toast__icon we-toast__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg><span class="we-toast__msg">Couldn’t save. Check your connection.</span><button class="we-toast__action">Retry</button></div>
+      <div class="demo"><span class="cap">Toasts: success, error, loading</span>
+        <div class="we-toast" role="status"><svg class="we-toast__icon we-toast__icon--success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="we-toast__msg">Saved to your library</span><button class="we-toast__action">Undo</button></div>
+        <div class="we-toast" role="alert"><svg class="we-toast__icon we-toast__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg><span class="we-toast__msg">Couldn’t save. Check your connection.</span><button class="we-toast__action">Retry</button></div>
         <div class="we-toast" role="status"><span class="we-spinner"></span><span class="we-toast__msg">Uploading photo…</span></div></div>
     </div>
   </section>
@@ -211,7 +216,7 @@
     <header><h2 class="we-h2">States</h2><code>.we-state · .we-skeleton · .we-spinner</code></header>
     <div class="grid grid--wide">
       <div class="we-card"><div class="we-state"><div class="we-state__art" id="art-empty"></div><h3 class="we-state__title">Nothing saved yet</h3><p class="we-state__body">Pieces you save will wait here until you have a quiet moment.</p><div class="we-state__actions"><button class="we-btn we-btn--accent">Find something to read</button></div></div></div>
-      <div class="we-card"><div class="we-eyebrow" style="margin-bottom:var(--we-space-4)">Loading · skeleton</div>
+      <div class="we-card"><span class="we-eyebrow" style="display:block;margin-bottom:var(--we-space-4)">Loading</span>
         <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px"><div class="we-skeleton" style="width:44px;height:56px;border-radius:6px"></div><div style="flex:1;display:grid;gap:8px"><div class="we-skeleton" style="height:14px;width:85%"></div><div class="we-skeleton" style="height:10px;width:45%"></div></div></div>
         <div style="display:flex;gap:12px;align-items:center;margin-bottom:24px"><div class="we-skeleton" style="width:44px;height:56px;border-radius:6px"></div><div style="flex:1;display:grid;gap:8px"><div class="we-skeleton" style="height:14px;width:70%"></div><div class="we-skeleton" style="height:10px;width:35%"></div></div></div>
         <div style="display:flex;gap:10px;align-items:center;justify-content:center" class="we-small"><span class="we-spinner we-spinner--lg"></span>Fetching your library</div></div>

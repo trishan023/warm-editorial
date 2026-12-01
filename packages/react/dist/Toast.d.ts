@@ -19,8 +19,11 @@ type Api = {
     dismiss: (id: number) => void;
 };
 export declare function useToast(): Api;
-export declare function ToastProvider({ children }: {
+/** Renders the .we-toast-region. Pass noTabbar on screens without a bottom tab bar.
+ *  While any toast shows, <body> gets the `has-toast` class so screens can add bottom padding (spec: content must scroll clear). */
+export declare function ToastProvider({ children, noTabbar }: {
     children: React.ReactNode;
+    noTabbar?: boolean;
 }): React.JSX.Element;
 /** A single toast. Use it standalone (pass onClose) or via useToast().show(). */
 export declare function Toast({ message, variant, action, duration, onClose, className }: ToastOptions & {

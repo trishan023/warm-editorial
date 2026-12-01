@@ -11,7 +11,9 @@ test('components.css rebuilt from src/ is byte-identical to the source file', ()
 
 // Generated tokens.css must resolve every --we-* variable to the same value as the source tokens.css,
 // in light, dark, OS-dark (no attribute) and reduced-motion.
-const cases: { name: string; theme?: string; colorScheme: 'light' | 'dark'; reducedMotion?: 'reduce' }[] = [
+const cases: { name: string; theme?: string; colorScheme: 'light' | 'dark'; reducedMotion?: 'reduce'; contrast?: 'more'; dpr?: number }[] = [
+  { name: 'more contrast, dark', theme: 'dark', colorScheme: 'dark', contrast: 'more' },
+  { name: 'retina hairline', colorScheme: 'light', dpr: 2 },
   { name: 'light attr', theme: 'light', colorScheme: 'dark' },
   { name: 'dark attr', theme: 'dark', colorScheme: 'light' },
   { name: 'os light', colorScheme: 'light' },
@@ -19,7 +21,7 @@ const cases: { name: string; theme?: string; colorScheme: 'light' | 'dark'; redu
   { name: 'reduced motion', colorScheme: 'light', reducedMotion: 'reduce' },
 ];
 for (const c of cases) test(`generated tokens match source: ${c.name}`, async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: c.colorScheme, reducedMotion: c.reducedMotion ?? 'no-preference' });
+  const ctx = await browser.newContext({ colorScheme: c.colorScheme, reducedMotion: c.reducedMotion ?? 'no-preference', contrast: c.contrast ?? 'no-preference', deviceScaleFactor: c.dpr ?? 1 });
   const page = await ctx.newPage();
   const read = async (cssFile: string) => {
     const css = fs.readFileSync(path.join(ROOT, cssFile), 'utf8');
@@ -47,9 +49,10 @@ for (const c of cases) test(`generated tokens match source: ${c.name}`, async ({
 for (const pageName of ['components', 'sample']) test(`docs/${pageName}.html loads fonts and CSS with no errors`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) errors.push(`${r.status()} ${r.url()}`); });
   page.on('requestfailed', r => errors.push('failed: ' + r.url()));
-  await page.goto(fileUrl(`docs/${pageName}.html`));
+  await page.goto((`/docs/${pageName}.html`));
   await page.evaluate(() => document.fonts.ready);
   const families = await page.evaluate(() => [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')))].sort());
   // sample.html never uses mono text, so the browser never fetches that font there

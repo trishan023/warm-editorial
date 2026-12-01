@@ -6,19 +6,21 @@ A small, CSS-first design system: warm paper backgrounds, a bookish serif (Sourc
 - **Sample screen:** https://trishan023.github.io/warm-editorial/docs/sample.html
 - **Spec:** [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)
 
-> **Status: v0.1 pre-release.** The CSS is still getting a final polish. Until the `v0.1.0` tag exists, use `#main` / `@main` in the snippets below instead of `#v0.1.0` / `@v0.1.0`.
+**Version: v0.2.0.** Pin the tag in every snippet below; `main` moves.
 
 Not published to npm. Install from GitHub or link the CSS from jsDelivr.
 
 ## 1. Plain HTML (no build)
 
 ```html
-<html lang="en" class="we-root" data-theme="light">   <!-- we-root turns on base styles; data-theme "light" | "dark", or leave it off to follow the OS -->
+<html lang="en" class="we-root" data-theme="light">
+  <!-- we-root turns on base styles. data-theme "light" | "dark", or leave it off to follow the OS.
+       Add we-dynamic-type to follow iOS Text Size (Dynamic Type). -->
 <head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.1.0/packages/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.0/packages/css/index.css">
   <!-- optional behaviour -->
-  <script src="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.1.0/packages/css/icons.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.1.0/packages/css/toast.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.0/packages/css/icons.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/trishan023/warm-editorial@v0.2.0/packages/css/toast.js" defer></script>
 </head>
 <body>
   <button class="we-btn">Save</button>
@@ -30,12 +32,14 @@ Not published to npm. Install from GitHub or link the CSS from jsDelivr.
 </body>
 ```
 
+While a toast shows, `<body>` gets `has-toast`, so pad your screen (`.has-toast main { padding-bottom: … }`) and the last row can scroll clear. On screens without a tab bar use `<div class="we-toast-region we-toast-region--no-tabbar"></div>` (or set `weToast.noTabbar = true`).
+
 `index.css` imports `fonts.css` (self-hosted fonts), `tokens.css` (`--we-*` variables) and `components.css` (`.we-*` classes). You can link them separately instead. Always pin a tag or commit; `@main` moves.
 
 ## 2. npm from GitHub
 
 ```bash
-npm i github:trishan023/warm-editorial#v0.1.0
+npm i github:trishan023/warm-editorial#v0.2.0
 ```
 
 ```js
@@ -113,7 +117,9 @@ export default function App() {
 }
 ```
 
-Components: `Button` (`variant="primary|accent|secondary|ghost|danger"`, `size="sm|md|lg"`, `block`, `icon`, `loading`), `Field`, `Input`, `Select`, `Textarea`, `InputGroup`, `Check` (`switch`), `Card`, `List`, `ListRow`, `TopBar`, `TabBar`, `SideNav`, `Segmented`, `Chip`, `Sheet`, `Modal`, `Toast`, `ToastProvider`/`useToast`, `Badge`, `Alert`, `Spinner`, `Skeleton`, `Progress`, `Avatar`, `State`, plus `setTheme('light'|'dark'|'system')`, `getTheme()`, `restoreTheme()`. They only output the `.we-*` classes, and `className` passes through. Toasts auto-dismiss after 4s, pause while focused or hovered, and errors and loading toasts never auto-dismiss.
+`<ToastProvider noTabbar>` for screens without a tab bar. `<TabBar tabs={[{ key: 'notes', label: 'Notes', icon, unread: true, unreadLabel: 'Notes, 2 unread' }]} current="today" />`: the dot means unread, not "current".
+
+Components: `Button` (`variant="primary|accent|secondary|ghost|danger"`, `size="sm|md|lg"`, `block`, `icon`, `loading`), `Field`, `Input`, `Select`, `Textarea`, `InputGroup`, `Check` (`switch`), `Card`, `List`, `ListRow`, `TopBar`, `TabBar`, `SideNav`, `Segmented`, `Chip`, `Sheet`, `Modal`, `Toast`, `ToastProvider`/`useToast`, `Badge`, `Alert`, `Spinner`, `Skeleton`, `Progress`, `Avatar`, `State`, plus `setTheme('light'|'dark'|'system')`, `getTheme()`, `restoreTheme()`. They only output the `.we-*` classes, and `className` passes through. Toasts auto-dismiss after 4s, pause while focused or hovered, and errors and loading toasts never auto-dismiss. React output is ESM; with Next.js add `transpilePackages: ['warm-editorial']` only if your setup complains.
 
 ## Repo layout
 
@@ -123,7 +129,7 @@ packages/css/          index.css, fonts.css + fonts/ (OFL), tokens.css (generate
 packages/react/        src/*.tsx -> dist/ (ESM + types)
 packages/shadcn-theme/ tailwind-preset.cjs + shadcn.css (copied from tokens/dist)
 docs/                  components.html, sample.html, DESIGN-SYSTEM.md (served on GitHub Pages)
-scripts/               sync-from-source.mjs, contrast.mjs
+scripts/               sync-from-source.mjs, contrast.cjs + shoot.cjs (copied from the design source), check-shoot.cjs, serve.mjs
 tests/                 Playwright: tokens match source, docs load, toast behaviour, visual screenshots
 ```
 
@@ -133,11 +139,15 @@ tests/                 Playwright: tokens match source, docs load, toast behavio
 npm ci
 npm run sync      # re-copy files from the design source folder (default /workspace/design-systems/warm-editorial, or WE_SOURCE=...)
 npm run build     # tokens -> css -> react
-npm run contrast  # WCAG check of the main pairs
-npm test          # Playwright (CHROME_PATH=/usr/bin/google-chrome to use a local Chrome)
+npm run contrast  # WCAG check of every text/UI token pair, both themes (exits 1 on a failure)
+npm run shoot     # dark-token parity, 44px hit areas, overflow, 200% text + screenshots into shots/
+                  #   (serve first for real font loading: node scripts/serve.mjs & WE_BASE_URL=http://localhost:4173/ npm run shoot)
+npm test          # Playwright: tokens match source, docs load, toast behaviour, visual diff (CHROME_PATH=... for a local Chrome)
 ```
 
-**Visual tests** screenshot `docs/components.html` at 390 and 1280 px in light and dark. They fail on any diff once baselines are committed in `tests/__screenshots__/`. Until the CSS is final there are no baselines, so they skip (set `WE_VISUAL_STRICT=1` to make a missing baseline fail). Create or refresh baselines with `npm run test:update`, ideally from the CI runner's output (artifact `playwright-report`) so fonts render the same.
+**Visual tests** screenshot `docs/components.html` at 390 and 1280 px in light and dark. They fail on any diff against the baselines in `tests/__screenshots__/` (CI runs with `WE_VISUAL_STRICT=1`, so a missing baseline fails too). Baselines come from the CI runner so fonts render identically: run the CI workflow manually with **update_snapshots** ticked, download the `visual-baselines` artifact into `tests/__screenshots__/`, and commit.
+
+**Updating from the design source:** `npm run sync && npm run build && npm test`, review the diff, bump the version, tag.
 
 **Versioning:** token or class renames are major, new components minor, visual fixes patch. Never move a released tag.
 

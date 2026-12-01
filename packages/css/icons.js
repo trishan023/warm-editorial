@@ -19,13 +19,13 @@ window.WE_ICONS = {
   more:'<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>',
   wifi:'<path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0"/><path d="m4 4 16 16"/>'
 };
-window.weIcon = (n, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WE_ICONS[n]}</svg>`;
+window.weIcon = (n, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WE_ICONS[n]}</svg>`;
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', weIcon(el.dataset.icon, el.dataset.iconClass||'')); });
   const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t;
 });
 /* Hand-drawn-feel spot illustration: an open book with a loose leaf. Original artwork. */
-window.WE_ART_BOOK = `<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+window.WE_ART_BOOK = `<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <ellipse cx="62" cy="50" rx="34" ry="26" fill="var(--we-accent)" stroke="none" opacity=".9"/>
   <path d="M18 64c12-5 26-5 40 2 14-7 30-7 44-2"/>
   <path d="M22 60V26c11-4 23-3 36 4v34c-12-6-24-7-36-4z" fill="var(--we-surface)"/>

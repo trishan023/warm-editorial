@@ -1,26 +1,32 @@
 /* ---- Button ------------------------------------------------------------- */
-.we-btn { --h: 44px; display: inline-flex; align-items: center; justify-content: center; gap: var(--we-space-2);
-  min-height: var(--h); padding: 0 var(--we-space-5); border-radius: var(--we-radius-sm); border: 1px solid transparent;
-  font: var(--we-weight-medium) var(--we-text-ui)/1 var(--we-font-sans); letter-spacing: 0; white-space: nowrap; cursor: pointer;
-  background: var(--we-primary); color: var(--we-on-primary); text-decoration: none; -webkit-tap-highlight-color: transparent;
+.we-btn { --h: var(--we-hit); --fg: var(--we-on-primary); --bg: var(--we-primary); --bg-hover: var(--we-primary-hover); --bg-press: var(--we-primary-press);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--we-space-2);
+  min-height: var(--h); padding: var(--we-space-2) var(--we-space-5); border-radius: var(--we-radius-sm); border: 1px solid transparent;
+  font: var(--we-weight-medium) var(--we-text-ui)/1.2 var(--we-font-sans); letter-spacing: 0; text-align: center; cursor: pointer;
+  background: var(--bg); color: var(--fg); text-decoration: none; user-select: none;
   transition: background-color var(--we-dur-base) var(--we-ease-out), color var(--we-dur-base) var(--we-ease-out),
               border-color var(--we-dur-base) var(--we-ease-out), transform var(--we-dur-fast) var(--we-ease-out); }
-.we-btn:hover, .we-btn.is-hover { background: var(--we-primary-hover); }
-.we-btn:active, .we-btn.is-active { transform: scale(.98); }
+/* Smaller visuals keep a 44px hit area */
+.we-btn::after { content: ""; position: absolute; inset: min(0px, calc((var(--h) - var(--we-hit)) / 2)); }
+@media (hover: hover) { .we-btn:hover { background: var(--bg-hover); } }
+.we-btn.is-hover { background: var(--bg-hover); }
+.we-btn:active, .we-btn.is-active { background: var(--bg-press); transform: scale(.97); }
 .we-btn.is-focus { box-shadow: var(--we-focus-ring); }
-.we-btn--accent { background: var(--we-accent-strong); color: var(--we-on-accent); }
-.we-btn--accent:hover, .we-btn--accent.is-hover { background: color-mix(in oklab, var(--we-accent-strong) 88%, var(--we-ink)); }
-.we-btn--secondary { background: transparent; color: var(--we-ink); border-color: var(--we-line-field); }
-.we-btn--secondary:hover, .we-btn--secondary.is-hover { background: var(--we-sunken); }
-.we-btn--ghost { background: transparent; color: var(--we-ink); }
-.we-btn--ghost:hover, .we-btn--ghost.is-hover { background: var(--we-sunken); }
-.we-btn--danger { background: transparent; color: var(--we-error); border-color: currentColor; }
-.we-btn--danger:hover, .we-btn--danger.is-hover { background: var(--we-error-soft); }
-.we-btn--sm { --h: 36px; padding: 0 var(--we-space-3); font-size: var(--we-text-small); }
-.we-btn--lg { --h: 52px; padding: 0 var(--we-space-6); font-size: var(--we-text-body); }
+.we-btn--accent { --bg: var(--we-accent-strong); --fg: var(--we-on-accent);
+  --bg-hover: color-mix(in oklab, var(--we-accent-strong) 90%, var(--we-ink)); --bg-press: color-mix(in oklab, var(--we-accent-strong) 82%, var(--we-ink)); }
+.we-btn--secondary { --bg: transparent; --fg: var(--we-ink); --bg-hover: var(--we-sunken); --bg-press: color-mix(in oklab, var(--we-sunken) 70%, var(--we-line-strong)); border-color: var(--we-line-field); }
+.we-btn--ghost { --bg: transparent; --fg: var(--we-ink); --bg-hover: var(--we-sunken); --bg-press: color-mix(in oklab, var(--we-sunken) 70%, var(--we-line-strong)); }
+.we-btn--danger { --bg: transparent; --fg: var(--we-error); --bg-hover: var(--we-error-soft); --bg-press: color-mix(in oklab, var(--we-error-soft) 80%, var(--we-error)); border-color: currentColor; }
+.we-btn--sm { --h: 36px; padding: var(--we-space-1) var(--we-space-3); font-size: var(--we-text-small); }
+.we-btn--lg { --h: 52px; padding: var(--we-space-3) var(--we-space-6); font-size: var(--we-text-body); }
 .we-btn--block { display: flex; width: 100%; }
-.we-btn--icon { width: var(--h); padding: 0; }
-.we-btn[disabled], .we-btn.is-disabled { opacity: .4; cursor: not-allowed; transform: none; }
-.we-btn[aria-busy="true"] { cursor: progress; }
-.we-btn svg { width: 18px; height: 18px; flex: none; }
+.we-btn--icon { width: var(--h); padding: 0; flex: none; }
+/* optical alignment: a leading icon makes the left look heavier */
+.we-btn:not(.we-btn--icon):has(> svg:first-child) { padding-left: calc(var(--we-space-5) - 4px); }
+.we-btn[disabled], .we-btn.is-disabled { opacity: .4; cursor: not-allowed; transform: none; pointer-events: none; }
+/* Loading: label stays for width + screen readers, spinner sits on top. No layout shift. */
+.we-btn[aria-busy="true"] { color: transparent; cursor: progress; pointer-events: none; }
+.we-btn[aria-busy="true"] > .we-spinner { position: absolute; inset: 0; margin: auto; color: var(--fg); }
+.we-btn svg { width: var(--we-icon-md); height: var(--we-icon-md); flex: none; }
+.we-btn--sm svg { width: var(--we-icon-sm); height: var(--we-icon-sm); }
 

@@ -7,12 +7,15 @@ export type TopBarProps = React.HTMLAttributes<HTMLElement> & {
     scrolled?: boolean;
 };
 export declare function TopBar({ title, wordmark, leading, actions, scrolled, className, ...rest }: TopBarProps): React.JSX.Element;
+/** `unread` shows the clay dot on the icon; give `unreadLabel` (e.g. "Notes, 2 unread") so screen readers hear it. */
 export type Tab = {
     key: string;
     label: React.ReactNode;
     icon?: React.ReactNode;
     href?: string;
     onClick?: () => void;
+    unread?: boolean;
+    unreadLabel?: string;
 };
 export declare function TabBar({ tabs, current, className, ...rest }: React.HTMLAttributes<HTMLElement> & {
     tabs: Tab[];

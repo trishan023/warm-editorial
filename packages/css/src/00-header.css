@@ -1,7 +1,10 @@
 /* ==========================================================================
-   Warm Editorial — components (v0.1). Requires tokens.css (+ fonts.css).
-   Naming: .we-<block>, .we-<block>__<part>, .we-<block>--<variant>,
-   state via native attributes ([disabled], [aria-invalid], [aria-selected],
-   [aria-current], [aria-busy]) or .is-<state> for demo/forced states.
+   Warm Editorial — components (v0.2). Requires tokens.css (+ fonts.css).
+   Put class="we-root" on <html>.
+   Naming: .we-<block>, .we-<block>__<part>, .we-<block>--<variant>.
+   States: native attributes first ([disabled], [aria-invalid], [aria-selected],
+   [aria-current], [aria-pressed], [aria-busy]); .is-hover / .is-focus /
+   .is-active only force states for documentation.
+   Hover styles only apply on devices that can hover (no sticky hover on iOS).
    ========================================================================== */
 

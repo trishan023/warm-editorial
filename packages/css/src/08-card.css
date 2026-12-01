@@ -1,12 +1,13 @@
 /* ---- Card --------------------------------------------------------------- */
-.we-card { background: var(--we-surface); border: 1px solid var(--we-line); border-radius: var(--we-radius-lg); padding: var(--we-space-5); }
-.we-card--sunken { background: var(--we-sunken); border-color: transparent; }
-.we-card--accent { background: var(--we-accent-soft); border-color: transparent; }
+.we-card { background: var(--we-surface); border: var(--we-hairline) solid var(--we-card-line); border-radius: var(--we-radius-lg); padding: var(--we-space-5); box-shadow: var(--we-highlight); }
+.we-card--sunken { background: var(--we-sunken); border-color: transparent; box-shadow: none; }
+.we-card--accent { background: var(--we-accent-soft); border-color: transparent; box-shadow: none; }
 .we-card--interactive { cursor: pointer; transition: border-color var(--we-dur-base) var(--we-ease-out), transform var(--we-dur-fast) var(--we-ease-out); }
-.we-card--interactive:hover, .we-card--interactive.is-hover { border-color: var(--we-line-strong); }
-.we-card--interactive:active { transform: scale(.995); }
-.we-card__eyebrow { margin-bottom: var(--we-space-2); }
-.we-card__title { font: 400 var(--we-text-h3)/var(--we-leading-snug) var(--we-font-serif); letter-spacing: var(--we-track-heading); margin: 0; }
-.we-card__body { margin: var(--we-space-2) 0 0; color: var(--we-ink-2); font-size: var(--we-text-ui); line-height: var(--we-leading-ui); }
-.we-card__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--we-space-3); margin-top: var(--we-space-4); }
+@media (hover: hover) { .we-card--interactive:hover { border-color: var(--we-line-field); } }
+.we-card--interactive.is-hover { border-color: var(--we-line-field); }
+.we-card--interactive:active { transform: scale(.99); }
+.we-card__eyebrow { display: block; margin-bottom: var(--we-space-1); }
+.we-card__title { font: 400 var(--we-text-h3)/var(--we-leading-snug) var(--we-font-serif); letter-spacing: var(--we-track-heading); margin: 0; text-wrap: balance; }
+.we-card__body { margin: var(--we-space-2) 0 0; color: var(--we-ink-2); font-size: var(--we-text-ui); line-height: var(--we-leading-ui); text-wrap: pretty; }
+.we-card__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--we-space-3); margin-top: var(--we-space-4); flex-wrap: wrap; }
 

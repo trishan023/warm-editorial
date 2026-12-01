@@ -12,8 +12,10 @@ async function behaviour(page: Page, show: (opts: object) => Promise<void>) {
   // neutral: gone after 4s
   await show({ message: 'Saved to your library', variant: 'success' });
   expect(await count()).toBe(1);
+  await expect(page.locator('body')).toHaveClass(/has-toast/);
   await page.clock.runFor(3900); expect(await count()).toBe(1);
   await page.clock.runFor(200); expect(await count()).toBe(0);
+  await expect(page.locator('body')).not.toHaveClass(/has-toast/);
   // error: never auto-dismisses
   await show({ message: 'Couldn’t save.', variant: 'error' });
   await page.clock.runFor(60_000); expect(await count()).toBe(1);

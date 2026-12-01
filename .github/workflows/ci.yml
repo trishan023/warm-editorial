@@ -2,6 +2,12 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: "Regenerate visual baselines (download the 'visual-baselines' artifact and commit it)"
+        type: boolean
+        default: false
 permissions: { contents: read }
 jobs:
   build-test:
@@ -15,11 +21,24 @@ jobs:
         run: npm run build
       - name: Generated files are committed and up to date
         run: git diff --exit-code -- packages
-      - name: Contrast
+      - name: Contrast (every text/UI token pair, both themes)
         run: npm run contrast
       - run: npx playwright install --with-deps chromium
-      - name: Tests (tokens match source, docs load, toast behaviour, visual)
+      - name: Shoot checks (dark-token parity, 44px hit areas, overflow, 200% text) + screenshots
+        run: |
+          node scripts/serve.mjs &
+          sleep 1
+          WE_BASE_URL=http://localhost:4173/ WE_SHOTS=shots/ npm run shoot
+      - name: Tests (tokens match source, docs load, toast behaviour, visual diff)
+        if: ${{ !inputs.update_snapshots }}
         run: npm test
+        env: { WE_VISUAL_STRICT: "1" }
+      - name: Regenerate visual baselines
+        if: ${{ inputs.update_snapshots }}
+        run: npm run test:update
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.update_snapshots }}
+        with: { name: visual-baselines, path: tests/__screenshots__ }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: playwright-report, path: "playwright-report\ntest-results\ntests/__screenshots__", retention-days: 14 }
+        with: { name: reports, path: "playwright-report\ntest-results\nshots", retention-days: 14 }

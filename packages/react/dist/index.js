@@ -134,11 +134,22 @@ function TopBar({ title, wordmark, leading, actions, scrolled, className, ...res
   ] });
 }
 function TabBar({ tabs, current, className, ...rest }) {
-  return /* @__PURE__ */ jsx5("nav", { className: cx("we-tabbar", className), ...rest, children: tabs.map((t) => /* @__PURE__ */ jsxs5("a", { className: "we-tab", href: t.href, onClick: t.onClick, "aria-current": t.key === current ? "page" : void 0, children: [
-    t.icon,
-    /* @__PURE__ */ jsx5("span", { children: t.label }),
-    /* @__PURE__ */ jsx5("span", { className: "we-tab__dot" })
-  ] }, t.key)) });
+  return /* @__PURE__ */ jsx5("nav", { className: cx("we-tabbar", className), ...rest, children: tabs.map((t) => /* @__PURE__ */ jsxs5(
+    "a",
+    {
+      className: "we-tab",
+      href: t.href,
+      onClick: t.onClick,
+      "aria-current": t.key === current ? "page" : void 0,
+      "aria-label": t.unread ? t.unreadLabel : void 0,
+      children: [
+        t.icon,
+        /* @__PURE__ */ jsx5("span", { children: t.label }),
+        t.unread && /* @__PURE__ */ jsx5("span", { className: "we-tab__dot" })
+      ]
+    },
+    t.key
+  )) });
 }
 function SideNav({ items, current, className, ...rest }) {
   return /* @__PURE__ */ jsx5("nav", { className: cx("we-sidenav", className), ...rest, children: items.map((it, i) => "section" in it ? /* @__PURE__ */ jsx5("span", { className: "we-eyebrow we-sidenav__label", children: it.section }, i) : /* @__PURE__ */ jsxs5("a", { className: "we-sidenav__item", href: it.href, onClick: it.onClick, "aria-current": it.key === current ? "page" : void 0, children: [
@@ -203,7 +214,7 @@ function useToast() {
   if (!c) throw new Error("useToast() needs <ToastProvider> above it");
   return c;
 }
-function ToastProvider({ children }) {
+function ToastProvider({ children, noTabbar }) {
   const [items, setItems] = React4.useState([]);
   const seq = React4.useRef(0);
   const dismiss = React4.useCallback((id) => setItems((xs) => {
@@ -219,9 +230,14 @@ function ToastProvider({ children }) {
     update: (id, o) => setItems((xs) => xs.map((x) => x.id === id ? { ...x, ...o } : x)),
     dismiss
   }), [dismiss]);
+  React4.useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.body.classList.toggle("has-toast", items.length > 0);
+    return () => document.body.classList.remove("has-toast");
+  }, [items.length]);
   return /* @__PURE__ */ jsxs7(Ctx.Provider, { value: api, children: [
     children,
-    /* @__PURE__ */ jsx7("div", { className: "we-toast-region", children: items.map((t) => /* @__PURE__ */ jsx7(Toast, { ...t, onClose: () => dismiss(t.id) }, t.id)) })
+    /* @__PURE__ */ jsx7("div", { className: cx("we-toast-region", noTabbar && "we-toast-region--no-tabbar"), "aria-live": "polite", children: items.map((t) => /* @__PURE__ */ jsx7(Toast, { ...t, onClose: () => dismiss(t.id) }, t.id)) })
   ] });
 }
 var icon = (v) => v === "success" ? /* @__PURE__ */ jsx7("svg", { className: "we-toast__icon we-toast__icon--success", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx7("path", { d: "m5 12.5 4.5 4.5L19 7.5" }) }) : v === "error" ? /* @__PURE__ */ jsxs7("svg", { className: "we-toast__icon we-toast__icon--error", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", "aria-hidden": "true", children: [

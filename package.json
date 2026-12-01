@@ -1,6 +1,6 @@
 {
   "name": "warm-editorial",
-  "version": "0.1.0-pre",
+  "version": "0.2.0",
   "description": "Warm Editorial design system: tokens, framework-free CSS components, a Tailwind/shadcn theme and thin React wrappers.",
   "license": "MIT",
   "repository": {
@@ -64,7 +64,8 @@
     "build:css": "node packages/css/build.mjs",
     "build:react": "esbuild packages/react/src/index.ts --bundle --format=esm --platform=neutral --jsx=automatic --external:react --external:react/jsx-runtime --outfile=packages/react/dist/index.js && tsc -p packages/react/tsconfig.json",
     "build": "npm run build:tokens && npm run build:css && npm run build:react",
-    "contrast": "node scripts/contrast.mjs",
+    "contrast": "node scripts/contrast.cjs",
+    "shoot": "node scripts/check-shoot.cjs",
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots"
   },

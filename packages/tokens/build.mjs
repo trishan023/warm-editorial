@@ -15,6 +15,15 @@ const line = (t, v = t.$value, desc = t.$description) => `  --we-${t.name}: ${v}
 const dark = t => t.$extensions['we.dark'];
 const banner = '/* Warm Editorial tokens. GENERATED from packages/tokens/tokens.json by build.mjs. Do not edit. */\n';
 
+// Extra @media overrides from tokens.json $extensions["we.media"] (hairline, reduced motion/transparency, more contrast).
+// Emitted after the theme blocks so they win over them.
+const byQuery = [];
+for (const m of tree.$extensions?.['we.media'] ?? []) {
+  let q = byQuery.find(x => x.query === m.query); if (!q) byQuery.push(q = { query: m.query, rules: [] });
+  q.rules.push(`  ${m.selector} { ${Object.entries(m.tokens).map(([k, v]) => `--we-${k}: ${v};`).join(' ')} }`);
+}
+const media = byQuery.map(q => `@media ${q.query} {\n${q.rules.join('\n')}\n}`).join('\n');
+
 const css = banner + `
 :root {
 ${base.map(t => line(t)).join('\n')}
@@ -40,9 +49,7 @@ ${themed.map(t => '  ' + line(t, dark(t), null)).join('\n')}
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root { ${base.filter(t => t.$type === 'duration').map(t => `--we-${t.name}: 0ms;`).join(' ')} }
-}
+${media}
 `;
 fs.writeFileSync(path.join(DIST, 'tokens.css'), css);
 

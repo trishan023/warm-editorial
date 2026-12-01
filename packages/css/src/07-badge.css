@@ -1,6 +1,7 @@
 /* ---- Badge -------------------------------------------------------------- */
-.we-badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--we-radius-full);
-  font: var(--we-weight-medium) var(--we-text-micro)/1 var(--we-font-sans); background: var(--we-sunken); color: var(--we-ink-2); white-space: nowrap; }
+.we-badge { display: inline-flex; align-items: center; gap: 5px; min-height: 22px; padding: 2px 8px; border-radius: var(--we-radius-full);
+  font: var(--we-weight-medium) var(--we-text-micro)/1.2 var(--we-font-sans); letter-spacing: var(--we-track-eyebrow); font-variant-numeric: tabular-nums;
+  background: var(--we-sunken); color: var(--we-ink-2); white-space: nowrap; vertical-align: middle; }
 .we-badge--accent  { background: var(--we-accent-soft);  color: var(--we-accent-ink); }
 .we-badge--success { background: var(--we-success-soft); color: var(--we-success); }
 .we-badge--warning { background: var(--we-warning-soft); color: var(--we-warning); }

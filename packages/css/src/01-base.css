@@ -1,8 +1,15 @@
 /* ---- Base --------------------------------------------------------------- */
-.we-root, .we-root body { background: var(--we-bg); color: var(--we-ink); }
-.we-root body { margin: 0; font: var(--we-weight-regular) var(--we-text-body)/var(--we-leading-ui) var(--we-font-sans);
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-optical-sizing: auto; }
+.we-root { background: var(--we-bg); color: var(--we-ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.we-root body { margin: 0; background: var(--we-bg); color: var(--we-ink);
+  font: var(--we-weight-regular) var(--we-text-body)/var(--we-leading-ui) var(--we-font-sans);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-optical-sizing: auto;
+  -webkit-tap-highlight-color: transparent; }
 .we-root *, .we-root *::before, .we-root *::after { box-sizing: border-box; }
 .we-root :focus-visible { outline: none; box-shadow: var(--we-focus-ring); }
 .we-root ::selection { background: var(--we-accent-soft); color: var(--we-ink); }
+/* Opt-in: follow iOS Dynamic Type (Settings › Display › Text Size) */
+@supports (font: -apple-system-body) { .we-root.we-dynamic-type { font: -apple-system-body; } }
+
+/* Icons: one optical weight at every size */
+.we-root svg[stroke="currentColor"] :is(path, circle, ellipse, line, polyline, rect) { vector-effect: non-scaling-stroke; stroke-width: var(--we-icon-stroke); }
 

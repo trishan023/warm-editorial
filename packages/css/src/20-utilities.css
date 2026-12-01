@@ -1,5 +1,3 @@
 /* ---- Utilities ---------------------------------------------------------- */
-.we-stack { display: grid; gap: var(--we-space-4); }
 .we-row-flex { display: flex; align-items: center; gap: var(--we-space-2); flex-wrap: wrap; }
-.we-divider { border: 0; border-top: 1px solid var(--we-line); margin: var(--we-space-6) 0; }
 .we-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,11 +1,15 @@
 /* ---- Tab bar (mobile bottom nav) --------------------------------------- */
 .we-tabbar { position: sticky; bottom: 0; z-index: 10; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
-  padding: var(--we-space-1) var(--we-space-2) calc(var(--we-space-2) + env(safe-area-inset-bottom));
-  background: color-mix(in oklab, var(--we-bg) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 var(--we-line); }
-.we-tab { display: grid; justify-items: center; gap: 4px; padding: var(--we-space-2) 0; min-height: 52px; border: 0; background: none; color: var(--we-ink-3);
-  font: var(--we-weight-medium) 11px/1 var(--we-font-sans); letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: color var(--we-dur-base) var(--we-ease-out); }
-.we-tab svg { width: 22px; height: 22px; stroke-width: 1.6; }
-.we-tab[aria-current="page"] { color: var(--we-ink); }
-.we-tab[aria-current="page"] .we-tab__dot { opacity: 1; }
-.we-tab__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--we-accent); opacity: 0; }
+  min-height: calc(var(--we-tabbar-h) + var(--we-safe-bottom)); padding: 0 max(var(--we-space-2), var(--we-safe-right)) var(--we-safe-bottom) max(var(--we-space-2), var(--we-safe-left));
+  background: var(--we-bar-bg); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 calc(var(--we-hairline) * -1) 0 var(--we-line-strong); }
+.we-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: var(--we-tabbar-h); padding: 6px 0 4px; border: 0; background: none; color: var(--we-ink-3);
+  font: var(--we-weight-medium) min(var(--we-text-caption), 15px)/1.1 var(--we-font-sans); letter-spacing: var(--we-track-caption); text-decoration: none; cursor: pointer; border-radius: 10px;
+  transition: color var(--we-dur-base) var(--we-ease-out); }
+.we-tab svg { width: var(--we-icon-lg); height: var(--we-icon-lg); flex: none; }
+.we-tab:active { opacity: .6; }
+/* Current tab: colour + weight, like iOS. No accent dot. */
+.we-tab[aria-current="page"] { color: var(--we-ink); font-weight: var(--we-weight-semibold); }
+.we-tab[aria-current="page"] svg :is(path, circle, ellipse, line, polyline, rect) { stroke-width: 2px; }
+/* .we-tab__dot = unread indicator on the icon (optional) */
+.we-tab__dot { position: absolute; top: 8px; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--we-accent); box-shadow: 0 0 0 2px var(--we-bg); }
 

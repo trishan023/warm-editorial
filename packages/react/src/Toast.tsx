@@ -17,7 +17,9 @@ export function useToast(): Api {
   return c;
 }
 
-export function ToastProvider({ children }: { children: React.ReactNode }) {
+/** Renders the .we-toast-region. Pass noTabbar on screens without a bottom tab bar.
+ *  While any toast shows, <body> gets the `has-toast` class so screens can add bottom padding (spec: content must scroll clear). */
+export function ToastProvider({ children, noTabbar }: { children: React.ReactNode; noTabbar?: boolean }) {
   const [items, setItems] = React.useState<Item[]>([]);
   const seq = React.useRef(0);
   const dismiss = React.useCallback((id: number) => setItems(xs => { xs.find(x => x.id === id)?.onDismiss?.(); return xs.filter(x => x.id !== id); }), []);
@@ -26,10 +28,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     update: (id, o) => setItems(xs => xs.map(x => (x.id === id ? { ...x, ...o } : x))),
     dismiss,
   }), [dismiss]);
+  React.useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.body.classList.toggle('has-toast', items.length > 0);
+    return () => document.body.classList.remove('has-toast');
+  }, [items.length]);
   return (
     <Ctx.Provider value={api}>
       {children}
-      <div className="we-toast-region">
+      <div className={cx('we-toast-region', noTabbar && 'we-toast-region--no-tabbar')} aria-live="polite">
         {items.map(t => <Toast key={t.id} {...t} onClose={() => dismiss(t.id)} />)}
       </div>
     </Ctx.Provider>

@@ -44,14 +44,36 @@ parts.forEach((chunk, i) => {
   write(`packages/css/src/${String(i).padStart(2, '0')}-${slug}.css`, chunk);
 });
 
+// 3b. Checks from the design source: contrast.js and shoot.js, re-pointed at the packaged files.
+if (fs.existsSync(path.join(SRC, 'research/contrast.js')))
+  write('scripts/contrast.cjs', '// Copied from the design source by sync-from-source.mjs (paths adjusted). Do not edit here.\n' +
+    read('research/contrast.js').replace("__dirname + '/../tokens.css'", "__dirname + '/../packages/css/tokens.css'").replace('node research/contrast.js', 'npm run contrast'));
+if (fs.existsSync(path.join(SRC, 'shoot.js')))
+  write('scripts/shoot.cjs', '// Copied from the design source by sync-from-source.mjs (paths adjusted). Do not edit here.\n' +
+    read('shoot.js')
+      .replace(/require\('[^']*playwright-core[^']*'\)/, "require('@playwright/test')")
+      .replace("const D = __dirname + '/';", "const path = require('path');\nconst D = path.join(__dirname, '../docs/');\nconst OUT = process.env.WE_SHOTS || path.join(__dirname, '../shots/');\nfs.mkdirSync(OUT, { recursive: true });")
+      .replace("fs.readFileSync(D + 'tokens.css', 'utf8')", "fs.readFileSync(path.join(__dirname, '../packages/css/tokens.css'), 'utf8')")
+      .replace("executablePath: '/usr/bin/google-chrome', ", "executablePath: process.env.CHROME_PATH || undefined, ")
+      .replace("`file://${D}${page}.html?theme=${theme}${q}`", "(process.env.WE_BASE_URL ? `${process.env.WE_BASE_URL}docs/${page}.html?theme=${theme}${q}` : `file://${D}${page}.html?theme=${theme}${q}`)")
+      .replace("`file://${D}${page}.html?theme=light`", "(process.env.WE_BASE_URL ? `${process.env.WE_BASE_URL}docs/${page}.html?theme=light` : `file://${D}${page}.html?theme=light`)")
+      .replace(/const file = `screenshots\//, 'const file = `')
+      // Run the checks before the full-page screenshot: a mobile fullPage capture resets touch/pointer emulation,
+      // which made (pointer: coarse) rules look unapplied.
+      .replace("      await p.screenshot({ path: D + file, fullPage: full });\n", "")
+      .replace("      console.log(file, JSON.stringify(chk)", "      await p.screenshot({ path: OUT + file, fullPage: full });\n      console.log(file, JSON.stringify(chk)")
+      .replace("path: `${D}screenshots/text-200-", "path: `${OUT}text-200-"));
+
 // 4. Docs: reference + sample page, pointed at the packaged CSS.
 const fixPaths = html => html
   .replace(/href="(fonts|tokens|components)\.css"/g, (_, n) => `href="../packages/css/${n === 'tokens' ? 'tokens' : n}.css"`)
+  .replace(/href="fonts\//g, 'href="../packages/css/fonts/')
   .replace(/src="icons\.js"/g, 'src="../packages/css/icons.js"')
   .replace(/<\/body>/, '<script src="../packages/css/toast.js"></script>\n</body>');
 write('docs/components.html', fixPaths(applyScrub('components.html', read('components.html'))));
 write('docs/sample.html', fixPaths(applyScrub('sample.html', read('sample.html'))));
-write('docs/DESIGN-SYSTEM.md', applyScrub('DESIGN-SYSTEM.md', read('DESIGN-SYSTEM.md')));
+const repoNote = '\n> **In this repo:** the file table below describes the design source folder. Here, `tokens.css` is generated from `packages/tokens/tokens.json`, the CSS lives in `packages/css/`, `shoot.js` runs as `npm run shoot` and `research/contrast.js` as `npm run contrast`. See the [README](../README.md) for install and usage.\n';
+write('docs/DESIGN-SYSTEM.md', applyScrub('DESIGN-SYSTEM.md', read('DESIGN-SYSTEM.md')).replace(/^(# .*\n)/, `$1${repoNote}`));
 // Optional local-only banned-word guard (one word per line in scripts/local/banned.txt).
 const bannedFile = path.join(ROOT, 'scripts/local/banned.txt');
 if (fs.existsSync(bannedFile)) {
@@ -89,5 +111,17 @@ function cssToDtcg(css) {
     tree[c][t.name] = tok; }
   const extra = Object.keys(dark).filter(k => !light.some(t => t.name === k));
   if (extra.length) throw new Error('dark-only tokens: ' + extra);
+  // Other top-level @media overrides (hairline on retina, reduced motion/transparency, more contrast), kept in order.
+  // The OS-follow dark block is not stored: build.mjs regenerates it from the dark values.
+  const media = [];
+  const re = /^@media ([^{]+)\{([\s\S]*?)^\}/gm; let m;
+  while ((m = re.exec(css))) {
+    const query = m[1].trim(); if (/prefers-color-scheme/.test(query)) continue;
+    for (const r of m[2].matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const decls = Object.fromEntries([...r[2].matchAll(/--we-([a-z0-9-]+):\s*([^;]+);/g)].map(d => [d[1], d[2].trim()]));
+      media.push({ query, selector: r[1].trim(), tokens: decls });
+    }
+  }
+  tree.$extensions = { 'we.media': media };
   return tree;
 }

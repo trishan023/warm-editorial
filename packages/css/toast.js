@@ -3,7 +3,10 @@
    const t = weToast({ message: 'Saved to your library', variant: 'success', action: { label: 'Undo', onClick: undo } });
    t.dismiss(); t.update({ message: 'Done', variant: 'success' });
    Rules (from the spec): auto-dismiss after 4s; the timer pauses while the toast has focus (and while hovered);
-   errors never auto-dismiss; loading toasts stay until updated or dismissed. */
+   errors never auto-dismiss; loading toasts stay until updated or dismissed.
+   While any toast shows, <body> has the class `has-toast` so the screen can add bottom padding.
+   On screens without a tab bar, add <div class="we-toast-region we-toast-region--no-tabbar"></div> yourself
+   (or call weToast.noTabbar = true before the first toast). */
 (function (global) {
   var DURATION = 4000;
   var ICONS = {
@@ -13,7 +16,7 @@
   };
   function region() {
     var r = document.querySelector('.we-toast-region');
-    if (!r) { r = document.createElement('div'); r.className = 'we-toast-region'; document.body.appendChild(r); }
+    if (!r) { r = document.createElement('div'); r.className = 'we-toast-region' + (weToast.noTabbar ? ' we-toast-region--no-tabbar' : ''); r.setAttribute('aria-live', 'polite'); document.body.appendChild(r); }
     return r;
   }
   function autoDismisses(variant, duration) { return variant !== 'error' && variant !== 'loading' && duration !== Infinity && duration > 0; }
@@ -44,7 +47,11 @@
       }
       remaining = state.duration; start();
     }
-    function dismiss() { clear(); if (el.parentNode) el.parentNode.removeChild(el); if (state.onDismiss) state.onDismiss(); }
+    function dismiss() {
+      clear(); var r = el.parentNode; if (r) r.removeChild(el);
+      if (r && !r.querySelector('.we-toast')) document.body.classList.remove('has-toast');
+      if (state.onDismiss) state.onDismiss();
+    }
 
     el.addEventListener('focusin', function () { focused = true; pause(); });
     el.addEventListener('focusout', function (e) { if (!el.contains(e.relatedTarget)) { focused = false; start(); } });
@@ -52,6 +59,7 @@
     el.addEventListener('mouseleave', function () { hovered = false; start(); });
 
     region().appendChild(el);
+    document.body.classList.add('has-toast');
     render(opts);
     return { el: el, dismiss: dismiss, update: render };
   }

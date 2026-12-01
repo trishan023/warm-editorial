@@ -5,6 +5,7 @@ export default defineConfig({
   testDir: 'tests',
   snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' } },
-  use: { launchOptions: { executablePath, args: ['--no-sandbox'] } },
+  webServer: { command: 'node scripts/serve.mjs', url: 'http://localhost:4173/', reuseExistingServer: !process.env.CI },
+  use: { baseURL: 'http://localhost:4173/', launchOptions: { executablePath, args: ['--no-sandbox'] } },
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
 });
